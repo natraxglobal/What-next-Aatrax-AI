@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>WHAT NEXT // Personal AI Dashboard by NATRAX</title>
+  <title>WHAT NEXT? by Natrax // PERSONAL AI DASHBOARD</title>
   <style>
     /* ==========================================================================
-       ZERO-DEPENDENCY PURE INLINE CSS (B&W + GREEN / RED / YELLOW ACCENTS)
+       ZERO-DEPENDENCY MONOCHROME B&W UI/UX + GREEN / RED / YELLOW ACCENTS
        ========================================================================== */
     :root {
       --bg: #ffffff;
-      --bg-soft: #f7f7f7;
+      --bg-soft: #f6f6f6;
       --bg-card: #ffffff;
-      --ink: #0a0a0a;
-      --ink-muted: #525252;
+      --fg: #0a0a0a;
+      --fg-muted: #525252;
       --border: #d4d4d4;
       --border-strong: #111111;
       --btn-bg: #0a0a0a;
-      --btn-ink: #ffffff;
+      --btn-fg: #ffffff;
       --green: #16a34a;
       --green-soft: rgba(22, 163, 74, 0.12);
       --red: #dc2626;
       --red-soft: rgba(220, 38, 38, 0.12);
       --yellow: #eab308;
-      --yellow-ink: #854d0e;
-      --yellow-soft: rgba(234, 179, 8, 0.16);
+      --yellow-fg: #854d0e;
       --radius: 14px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
 
     html.dark {
-      --bg: #080808;
+      --bg: #070707;
       --bg-soft: #121212;
-      --bg-card: #101010;
-      --ink: #f5f5f5;
-      --ink-muted: #a3a3a3;
+      --bg-card: #0e0e0e;
+      --fg: #f5f5f5;
+      --fg-muted: #a3a3a3;
       --border: #2a2a2a;
       --border-strong: #e5e5e5;
       --btn-bg: #f5f5f5;
-      --btn-ink: #080808;
-      --yellow-ink: #facc15;
+      --btn-fg: #070707;
+      --yellow-fg: #facc15;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
@@ -52,7 +51,7 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
-      color: var(--ink);
+      color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
       line-height: 1.45;
       overflow-x: hidden;
@@ -70,7 +69,6 @@
       user-select: none;
     }
 
-    /* Layout Containers */
     .container {
       width: 100%;
       max-width: 1180px;
@@ -80,13 +78,13 @@
 
     .main-wrap {
       padding-top: 16px;
-      padding-bottom: 108px;
+      padding-bottom: 104px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Non-Sticky Top Header */
+    /* Top Header */
     .top-header {
       border-bottom: 1.5px solid var(--border);
       background: var(--bg);
@@ -101,7 +99,7 @@
       flex-wrap: nowrap;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .header-row {
         flex-wrap: wrap;
       }
@@ -126,7 +124,7 @@
       border-radius: 12px;
       border: 2px solid var(--border-strong);
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -139,13 +137,9 @@
 
     .brand-title {
       margin: 0;
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
 
     .brand-sub {
@@ -153,7 +147,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       font-weight: 800;
-      color: var(--ink-muted);
+      color: var(--fg-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -164,7 +158,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       font-weight: 700;
-      color: var(--ink-muted);
+      color: var(--fg-muted);
     }
 
     .header-actions {
@@ -181,7 +175,7 @@
       border-radius: 12px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-soft);
-      color: var(--ink);
+      color: var(--fg);
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
@@ -197,10 +191,10 @@
 
     .icon-btn.primary {
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
     }
 
-    /* 6 Royal Monochrome Icon Tiles */
+    /* 6 Quick-Jump Monochrome Module Tiles */
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -215,18 +209,18 @@
     }
 
     .module-tile {
-      min-height: 68px;
+      min-height: 66px;
       width: 100%;
-      padding: 10px 6px;
+      padding: 9px 6px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
-      color: var(--ink);
+      color: var(--fg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 11px;
       font-weight: 800;
       text-align: center;
@@ -239,51 +233,6 @@
 
     .module-tile:active {
       transform: scale(0.97);
-    }
-
-    /* Progress & Summary Box */
-    .progress-card {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border);
-      background: var(--bg-soft);
-    }
-
-    .progress-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .progress-track {
-      margin-top: 8px;
-      height: 10px;
-      width: 100%;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--green);
-      transition: width 0.25s ease;
-    }
-
-    .progress-fill.yellow { background: var(--yellow); }
-    .progress-fill.mono { background: var(--btn-bg); }
-
-    .summary-card {
-      margin-top: 10px;
-      padding: 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-card);
     }
 
     /* Cards & Sections */
@@ -322,13 +271,33 @@
 
     .eyebrow.green { color: var(--green); }
     .eyebrow.red { color: var(--red); }
-    .eyebrow.yellow { color: var(--yellow-ink); }
+    .eyebrow.yellow { color: var(--yellow-fg); }
 
     .section-title {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
     }
+
+    /* Progress Bars */
+    .progress-track {
+      margin-top: 8px;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.yellow { background: var(--yellow); }
+    .progress-fill.mono { background: var(--btn-bg); }
 
     /* Badges & Buttons */
     .badge {
@@ -346,8 +315,8 @@
     .badge.green { background: var(--green); color: #ffffff; }
     .badge.red { background: var(--red); color: #ffffff; }
     .badge.yellow { background: var(--yellow); color: #0a0a0a; }
-    .badge.mono { background: var(--btn-bg); color: var(--btn-ink); }
-    .badge.outline { border: 1.5px solid var(--border-strong); background: var(--bg-soft); color: var(--ink); }
+    .badge.mono { background: var(--btn-bg); color: var(--btn-fg); }
+    .badge.outline { border: 1.5px solid var(--border-strong); background: var(--bg-soft); color: var(--fg); }
 
     .btn {
       min-height: 44px;
@@ -355,7 +324,7 @@
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-soft);
-      color: var(--ink);
+      color: var(--fg);
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
@@ -370,7 +339,7 @@
 
     .btn.primary {
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
     }
 
     .btn.green {
@@ -405,12 +374,12 @@
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--bg);
-      color: var(--ink);
+      color: var(--fg);
       font-size: 13px;
     }
 
     .textarea {
-      min-height: 72px;
+      min-height: 74px;
       resize: vertical;
     }
 
@@ -436,14 +405,14 @@
 
     .grid-cal {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 16px;
       align-items: stretch;
     }
 
     .grid-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 16px;
       align-items: stretch;
     }
@@ -460,7 +429,7 @@
       }
     }
 
-    /* Daily Routine & Milestones */
+    /* Sub-boxes */
     .sub-box {
       border-radius: 12px;
       border: 1.5px solid var(--border);
@@ -473,21 +442,10 @@
       min-width: 0;
     }
 
-    .sub-box.done-border {
-      border-color: var(--green);
-    }
-
-    .sub-box.red-border {
-      border-color: var(--red);
-    }
-
-    .sub-box.green-border {
-      border-color: var(--green);
-    }
-
-    .sub-box.yellow-border {
-      border-color: var(--yellow);
-    }
+    .sub-box.done-border { border-color: var(--green); }
+    .sub-box.red-border { border-color: var(--red); }
+    .sub-box.green-border { border-color: var(--green); }
+    .sub-box.yellow-border { border-color: var(--yellow); }
 
     .check-row {
       display: flex;
@@ -512,7 +470,7 @@
 
     input[type="range"] {
       width: 100%;
-      height: 32px;
+      height: 30px;
       accent-color: var(--green);
       cursor: pointer;
     }
@@ -526,7 +484,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       font-weight: 800;
-      color: var(--ink-muted);
+      color: var(--fg-muted);
       margin-bottom: 6px;
     }
 
@@ -541,7 +499,7 @@
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--bg-soft);
-      color: var(--ink);
+      color: var(--fg);
       font-size: 12px;
       font-weight: 800;
       display: flex;
@@ -558,10 +516,14 @@
       cursor: default;
     }
 
+    .cal-cell.today {
+      border-color: var(--green);
+    }
+
     .cal-cell.selected {
       border: 2px solid var(--border-strong);
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
     }
 
     .cal-dot {
@@ -610,12 +572,16 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--ink);
-      font-size: 11px;
+      color: var(--fg);
+      font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .mini-icon-btn:active {
+      transform: scale(0.95);
     }
 
     .mini-icon-btn.del {
@@ -650,14 +616,14 @@
     .fab-robot {
       position: fixed;
       right: 16px;
-      bottom: 84px;
+      bottom: 20px;
       z-index: 40;
       width: 64px;
       height: 64px;
       border-radius: 999px;
       border: 2.5px solid var(--border-strong);
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -668,54 +634,12 @@
       transform: scale(0.95);
     }
 
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 35;
-      border-top: 1.5px solid var(--border);
-      background: var(--bg);
-      padding: 6px 8px;
-    }
-
-    .bottom-nav-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .nav-btn {
-      min-height: 52px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--ink-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .nav-btn.active {
-      border-color: var(--border-strong);
-      background: var(--bg-soft);
-      color: var(--ink);
-      font-weight: 800;
-    }
-
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -728,13 +652,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 18px;
       border: 2px solid var(--border-strong);
       background: var(--bg);
-      color: var(--ink);
+      color: var(--fg);
       padding: 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       display: flex;
@@ -756,13 +680,13 @@
       position: fixed;
       top: 14px;
       right: 14px;
-      z-index: 80;
+      z-index: 90;
       max-width: 340px;
       padding: 12px 14px;
       border-radius: 12px;
       border: 2px solid var(--border-strong);
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
       font-size: 12px;
       font-weight: 800;
       display: none;
@@ -788,7 +712,7 @@
 
     .inline-form .input {
       flex: 1;
-      min-width: 150px;
+      min-width: 140px;
     }
 
     .chat-log {
@@ -810,16 +734,38 @@
 
     .chat-bubble.bot {
       background: var(--bg-soft);
-      color: var(--ink);
+      color: var(--fg);
       align-self: flex-start;
       max-width: 90%;
     }
 
     .chat-bubble.user {
       background: var(--btn-bg);
-      color: var(--btn-ink);
+      color: var(--btn-fg);
       align-self: flex-end;
       max-width: 86%;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      .top-header .header-actions,
+      .tiles-grid,
+      .fab-robot,
+      .modal-backdrop,
+      .toast,
+      button,
+      input[type="range"],
+      .inline-form {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card, .sub-box {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -830,7 +776,7 @@
     <button type="button" data-action="close-toast" class="mini-icon-btn" aria-label="Close notification">✕</button>
   </div>
 
-  <!-- NON-STICKY TOP HEADER -->
+  <!-- TOP HEADER -->
   <header class="top-header">
     <div class="container">
       <div class="header-row">
@@ -846,27 +792,28 @@
               <span id="ui-main-title">WHAT NEXT?</span>
             </h1>
             <p class="brand-sub">
-              <span style="color:var(--green);">by Natrax</span> // <span id="ui-subtitle">PERSONAL AI DASHBOARD</span>
+              <span style="color:#16a34a;">by Natrax</span> // <span id="ui-subtitle">PERSONAL AI DASHBOARD</span>
             </p>
-            <p class="live-clock" id="live-clock">Wed, Dec 2, 2026 · 02:48 PM IST</p>
+            <p class="live-clock" id="live-clock">Wed, Dec 2, 2026 · 10:31 PM IST</p>
           </div>
         </div>
 
-        <!-- 3 TOP-RIGHT ICON BUTTONS -->
+        <!-- RIGHT-SIDE CONTROLS: LANGUAGE, MONOCHROME THEME, PROFILE MENU -->
         <div class="header-actions">
           <button type="button" class="icon-btn" data-action="toggle-lang" id="btn-lang" aria-label="Switch Language">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 0 0 0 0 18" />
             </svg>
-            <span id="lbl-lang">தமிழ் / EN</span>
+            <span id="lbl-lang">தமிழ்</span>
           </button>
 
-          <button type="button" class="icon-btn" data-action="toggle-theme" id="btn-theme" aria-label="Toggle Light/Dark Theme">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <button type="button" class="icon-btn" data-action="toggle-theme" id="btn-theme" aria-label="Toggle Dark/Light Theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" />
             </svg>
+            <span id="lbl-theme">Dark</span>
           </button>
 
           <button type="button" class="icon-btn primary" data-action="open-profile" id="btn-menu" aria-label="Open Profile and Account Menu">
@@ -879,155 +826,91 @@
         </div>
       </div>
 
-      <!-- 6 ROYAL MONOCHROME ICON TILES -->
-      <div class="tiles-grid" role="navigation" aria-label="Dashboard Modules">
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="calendar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <!-- 6 QUICK-JUMP MONOCHROME MODULE TILES -->
+      <div class="tiles-grid" role="navigation" aria-label="Dashboard Quick Jump">
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-overall">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 7h5v5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="tile-lbl-overall">Overall</span>
+        </button>
+
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-calendar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <rect x="3" y="4" width="18" height="17" rx="2.5" />
             <path d="M16 2v4M8 2v4M3 10h18" />
           </svg>
           <span id="tile-lbl-calendar">Calendar</span>
         </button>
 
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="priorities">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-routine">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" stroke-linecap="round" />
+          </svg>
+          <span id="tile-lbl-routine">Routine &amp; 30D</span>
+        </button>
+
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-priorities">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M4 6h16M4 12h11M4 18h7" stroke-linecap="round" />
             <circle cx="19" cy="15" r="3" />
           </svg>
           <span id="tile-lbl-priorities">Priorities</span>
         </button>
 
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="reminders">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-          </svg>
-          <span id="tile-lbl-reminders">Reminders</span>
-        </button>
-
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="goals">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-goals">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="9" />
             <circle cx="12" cy="12" r="5" />
             <circle cx="12" cy="12" r="1.5" fill="currentColor" />
           </svg>
-          <span id="tile-lbl-goals">Goals &amp; Plan</span>
+          <span id="tile-lbl-goals">Goals &amp; Horizons</span>
         </button>
 
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="ai">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="6" width="16" height="13" rx="3" />
-            <circle cx="9" cy="12" r="1.3" fill="currentColor" />
-            <circle cx="15" cy="12" r="1.3" fill="currentColor" />
-            <path d="M12 2v4M9 16h6" stroke-linecap="round" />
-          </svg>
-          <span id="tile-lbl-ai">AI Bot</span>
-        </button>
-
-        <button type="button" class="module-tile" data-action="open-tile" data-tile="notes">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="module-tile" data-action="jump" data-target="sec-notes-ai">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <path d="M14 2v6h6M8 13h8M8 17h5" />
           </svg>
-          <span id="tile-lbl-notes">Notes</span>
+          <span id="tile-lbl-notes">Notes &amp; AI</span>
         </button>
-      </div>
-
-      <!-- OVERALL PROGRESS BAR -->
-      <div class="progress-card">
-        <div class="progress-top">
-          <span style="display:flex;align-items:center;gap:8px;">
-            <span style="width:10px;height:10px;border-radius:999px;background:var(--green);display:inline-block;"></span>
-            <span id="lbl-overall-progress">OVERALL GROWTH &amp; EXECUTION PROGRESS</span>
-          </span>
-          <span id="overall-pct" style="font-family:monospace;font-size:15px;">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="overall-bar" style="width:0%"></div>
-        </div>
-      </div>
-
-      <!-- OVERALL SUMMARY BOX -->
-      <div class="summary-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <span class="badge yellow" id="lbl-summary-badge">OVERALL SUMMARY</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="badge green" id="lbl-active-lock">ACTIVE: NATRAX · WHAT NEXT · NIDHI AI</span>
-            <span class="badge red" id="lbl-frozen-lock">FROZEN: 5 BRANDS</span>
-          </div>
-        </div>
-        <p id="overall-summary-text" style="margin:0;font-size:13px;line-height:1.55;"></p>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
   <main class="container main-wrap">
-    <!-- SECTION 1: CORE BRAND FOCUS LOCK, DAILY STEP-BY-STEP ROUTINE & 30-DAY EXECUTION MILESTONES -->
-    <section id="sec-blueprint" class="card strong">
+    <!-- SECTION 1: OVERALL GROWTH & SUMMARY -->
+    <section id="sec-overall" class="card strong">
       <div class="section-head">
         <div>
-          <span class="eyebrow green" id="lbl-bp-eyebrow">CORE BRAND LOCK · NATRAX (MOTHER BRAND) → WHAT NEXT &amp; NIDHI AI</span>
-          <h2 class="section-title" id="lbl-bp-title">Daily Step-by-Step Routine &amp; 30-Day Execution Roadmap</h2>
+          <span class="eyebrow green" id="lbl-overall-eyebrow">NATRAX EXECUTION METRICS</span>
+          <h2 class="section-title" id="lbl-overall-title">Overall Growth &amp; Summary</h2>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="badge green" id="daily-done-badge">0/4 Blocks Done</span>
-          <button type="button" class="btn sm" data-action="reset-daily" id="btn-reset-daily">↺ Reset Day</button>
-        </div>
-      </div>
-
-      <!-- Brand Focus Lock Banner (3-Column Architecture) -->
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div class="sub-box green-border">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="eyebrow green" id="lbl-focus-mother-tag">MOTHER BRAND · ACTIVE</span>
-            <span style="width:8px;height:8px;border-radius:999px;background:var(--green);"></span>
-          </div>
-          <div style="font-size:13px;font-weight:800;" id="lbl-focus-mother-desc">
-            NATRAX (Natrax Global / Natrax AI) — Core Flagship Umbrella Brand
-          </div>
-        </div>
-
-        <div class="sub-box green-border">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="eyebrow green" id="lbl-focus-active-tag">ACTIVE PRODUCTS · NATRAX</span>
-            <span style="width:8px;height:8px;border-radius:999px;background:var(--green);"></span>
-          </div>
-          <div style="font-size:13px;font-weight:800;" id="lbl-focus-active-desc">
-            1. WHAT NEXT (Primary Focus) &amp; 2. Nidhi AI (₹49/mo Cashflow) + Algo Bot (Paper Trading Only)
-          </div>
-        </div>
-
-        <div class="sub-box red-border">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="eyebrow red" id="lbl-focus-frozen-tag">OTHER 5 BRANDS · FROZEN</span>
-            <span style="width:8px;height:8px;border-radius:999px;background:var(--red);"></span>
-          </div>
-          <div style="font-size:13px;font-weight:800;" id="lbl-focus-frozen-desc">
-            Other 5 Startup Brands Frozen — Zero distraction until WHAT NEXT, Nidhi AI &amp; Algo Bot stabilize
-          </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge green" id="lbl-brand-active">NATRAX → WHAT NEXT &amp; NIDHI AI [ACTIVE]</span>
+          <span class="badge red" id="lbl-brand-frozen">5 BRANDS [FROZEN]</span>
         </div>
       </div>
 
-      <!-- 4 Daily Step-by-Step Time Blocks -->
-      <div id="daily-blocks-container" class="grid-2"></div>
-
-      <!-- 30-Day Execution Milestones -->
-      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <div>
-            <span class="eyebrow yellow" id="lbl-m30-eyebrow">30-DAY EXECUTION ROADMAP</span>
-            <h3 style="margin:0;font-size:15px;font-weight:800;" id="lbl-m30-title">
-              30-Day Milestones (Days 1–10 · Days 11–20 · Days 21–30)
-            </h3>
-          </div>
-          <span class="badge outline" id="m30-avg-badge">0%</span>
+      <div class="sub-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span style="width:10px;height:10px;border-radius:999px;background:var(--green);display:inline-block;"></span>
+            <span id="lbl-overall-progress">OVERALL GROWTH &amp; EXECUTION PROGRESS</span>
+          </span>
+          <span id="overall-pct" style="font-family:monospace;font-size:17px;">0%</span>
         </div>
-        <div id="milestones-30-container" class="grid-3"></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-bar" style="width:0%"></div>
+        </div>
+        <p id="overall-summary-text" style="margin:6px 0 0;font-size:13px;line-height:1.55;"></p>
       </div>
     </section>
 
-    <!-- SECTION 2: MAIN INTERACTIVE CALENDAR -->
+    <!-- SECTION 2: INTERACTIVE CALENDAR (DIRECTLY BELOW OVERALL GROWTH & SUMMARY) -->
     <section id="sec-calendar" class="card">
       <div class="section-head">
         <div>
@@ -1043,7 +926,7 @@
 
       <div class="grid-cal">
         <div>
-          <div class="cal-weekdays">
+          <div class="cal-weekdays" id="cal-weekdays-row">
             <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
           </div>
           <div id="cal-grid" class="cal-days"></div>
@@ -1060,37 +943,149 @@
 
           <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
             <div class="inline-form">
-              <select id="cal-new-type" class="select" style="max-width:140px;">
+              <select id="cal-new-type" class="select" style="max-width:155px;">
                 <option value="Plan">Plan</option>
                 <option value="Meeting">Meeting</option>
                 <option value="Event">Event</option>
                 <option value="Spiritual Travel">Spiritual Travel</option>
               </select>
-              <input type="text" id="cal-new-title" class="input" placeholder="Event or plan title..." />
+              <input type="text" id="cal-new-title" class="input" placeholder="Entry title..." />
             </div>
-            <button type="button" class="btn primary" data-action="add-cal-event" id="btn-add-cal">+ Add to Selected Date</button>
+            <button type="button" class="btn primary" data-action="add-cal-event" id="btn-add-cal">+ Add Entry</button>
           </div>
         </div>
       </div>
+
+      <!-- Tomorrow & Next 7 Days Dynamic Summary Box -->
+      <div class="sub-box yellow-border" style="margin-top:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="badge yellow" id="lbl-tmr-week-badge">TOMORROW &amp; NEXT 7 DAYS</span>
+          <span style="font-family:monospace;font-size:11px;font-weight:800;" id="lbl-tmr-week-range"></span>
+        </div>
+        <p id="tomorrow-week-summary" style="margin:0;font-size:12.5px;line-height:1.55;"></p>
+      </div>
     </section>
 
-    <!-- SECTION 3: NOTES & AI SUGGESTION WITH EXPRESSIVE B&W ROBOTIC BOT -->
-    <section id="sec-notes-ai" class="grid-split">
-      <!-- Persistent Quick Notes -->
+    <!-- SECTION 3: DAILY STEP-BY-STEP ROUTINE & 30-DAY EXECUTION MILESTONES -->
+    <section id="sec-routine" class="card strong">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow green" id="lbl-bp-eyebrow">DAILY EXECUTION BLOCKS &amp; 30-DAY ROADMAP</span>
+          <h2 class="section-title" id="lbl-bp-title">Daily Step-by-Step Routine &amp; 30-Day Execution Milestones</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge green" id="daily-done-badge">0/4 Done</span>
+          <button type="button" class="btn sm primary" data-action="add-daily-block" id="btn-add-daily">+ Add Step</button>
+          <button type="button" class="btn sm" data-action="reset-daily" id="btn-reset-daily">↺ Reset Day</button>
+        </div>
+      </div>
+
+      <!-- Daily Step-by-Step Blocks -->
+      <div id="daily-blocks-container" class="grid-2"></div>
+
+      <!-- 30-Day Execution Milestones -->
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <span class="eyebrow yellow" id="lbl-m30-eyebrow">30-DAY EXECUTION MILESTONES</span>
+            <h3 style="margin:0;font-size:15px;font-weight:800;" id="lbl-m30-title">Days 1–10 · Days 11–20 · Days 21–30</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge outline" id="m30-avg-badge">0%</span>
+            <button type="button" class="btn sm primary" data-action="add-m30" id="btn-add-m30">+ Add Phase</button>
+          </div>
+        </div>
+        <div id="milestones-30-container" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRIORITIES & REMINDERS -->
+    <section id="sec-priorities" class="grid-split">
+      <!-- Top Priorities -->
       <div class="card">
         <div class="section-head">
           <div>
-            <span class="eyebrow yellow" id="lbl-notes-eyebrow">PERSISTENT NOTES</span>
-            <h2 class="section-title" id="lbl-notes-title">Quick Notes &amp; Waiting-Time Ideas</h2>
+            <span class="eyebrow red" id="lbl-prio-eyebrow">TOP PRIORITIES</span>
+            <h2 class="section-title" id="lbl-prio-title">Priority Queue (First / High / Low)</h2>
+          </div>
+          <span class="badge red" id="prio-pending-badge">0 Pending</span>
+        </div>
+
+        <div class="inline-form" style="margin-bottom:12px;">
+          <select id="prio-new-level" class="select" style="max-width:140px;">
+            <option value="First">First</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+          <input type="text" id="prio-new-title" class="input" placeholder="Add priority..." />
+          <button type="button" class="btn primary" data-action="add-priority" id="btn-add-prio">+ Add</button>
+        </div>
+
+        <ul id="priority-list" class="item-list"></ul>
+      </div>
+
+      <!-- Daily Reminders -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow yellow" id="lbl-rem-eyebrow">DAILY REMINDERS</span>
+            <h2 class="section-title" id="lbl-rem-title">Time-Block Reminders</h2>
+          </div>
+        </div>
+
+        <div class="inline-form" style="margin-bottom:12px;">
+          <input type="text" id="rem-new-time" class="input" style="max-width:115px;font-family:monospace;" placeholder="06:30 AM" />
+          <input type="text" id="rem-new-title" class="input" placeholder="Add reminder..." />
+          <button type="button" class="btn primary" data-action="add-reminder" id="btn-add-rem">+ Add</button>
+        </div>
+
+        <ul id="reminder-list" class="item-list"></ul>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GOALS (SHORT / MID / LONG-TERM) & 1M–5Y HORIZONS -->
+    <section id="sec-goals" class="card">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow green" id="lbl-goals-eyebrow">SHORT-TERM · MID-TERM · LONG-TERM</span>
+          <h2 class="section-title" id="lbl-goals-title">Goals &amp; Horizons (1 Month – 5 Years)</h2>
+        </div>
+        <span class="badge yellow" id="lbl-seq-rule">1st Short-Term → 2nd Mid-Term → 3rd Long-Term</span>
+      </div>
+
+      <!-- 3 Term Cards -->
+      <div id="term-goals-grid" class="grid-3"></div>
+
+      <!-- Horizons (1M, 6M, 1Y, 3Y, 5Y) -->
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <span class="eyebrow green" id="lbl-hor-eyebrow">TARGET HORIZONS</span>
+            <h3 style="margin:0;font-size:15px;font-weight:800;" id="lbl-hor-title">1 Month · 6 Months · 1 Year · 3 Years · 5 Years</h3>
+          </div>
+          <button type="button" class="btn sm primary" data-action="add-horizon" id="btn-add-horizon">+ Add Horizon</button>
+        </div>
+        <div id="horizons-list" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: NOTES & AI SUGGESTIONS -->
+    <section id="sec-notes-ai" class="grid-split">
+      <!-- Quick Scratchpad Notes -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow yellow" id="lbl-notes-eyebrow">QUICK SCRATCHPAD NOTES</span>
+            <h2 class="section-title" id="lbl-notes-title">Natrax &amp; Waiting-Time Notes</h2>
           </div>
           <span class="badge outline" id="notes-count">0 Notes</span>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
           <input type="text" id="note-title-input" class="input" placeholder="Note title..." />
-          <textarea id="note-body-input" class="textarea" placeholder="Write quick NATRAX / WHAT NEXT note..."></textarea>
+          <textarea id="note-body-input" class="textarea" placeholder="Write quick note..."></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn primary" data-action="save-note" id="btn-save-note">+ Save Note</button>
+            <button type="button" class="btn primary" data-action="save-note" id="btn-save-note">+ Add Note</button>
             <button type="button" class="btn" data-action="clear-note-form" id="btn-clear-note">Clear</button>
           </div>
         </div>
@@ -1098,12 +1093,12 @@
         <ul id="notes-list" class="item-list"></ul>
       </div>
 
-      <!-- AI Coach & Expressive B&W Robot -->
+      <!-- AI Suggestions Card -->
       <div class="card">
         <div class="section-head">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div class="bot-float" style="width:48px;height:48px;border-radius:14px;border:2px solid var(--border-strong);background:var(--bg-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+            <div class="bot-float" style="width:46px;height:46px;border-radius:14px;border:2px solid var(--border-strong);background:var(--bg-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
                 <line x1="24" y1="4" x2="24" y2="10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                 <circle cx="24" cy="4" r="2.5" fill="#16A34A" />
                 <rect x="9" y="10" width="30" height="24" rx="7" fill="currentColor" />
@@ -1116,8 +1111,8 @@
               </svg>
             </div>
             <div>
-              <span class="eyebrow green" id="lbl-ai-eyebrow">WHAT NEXT AI · SEQUENTIAL COACH</span>
-              <h2 class="section-title" id="lbl-ai-title">AI Suggestion &amp; Focus Audit</h2>
+              <span class="eyebrow green" id="lbl-ai-eyebrow">NATRAX AI COACH</span>
+              <h2 class="section-title" id="lbl-ai-title">AI Suggestions &amp; Focus Analysis</h2>
             </div>
           </div>
         </div>
@@ -1125,170 +1120,35 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
           <button type="button" class="btn sm primary" data-action="ai-mode" data-mode="next" id="btn-ai-next">What Next?</button>
           <button type="button" class="btn sm" data-action="ai-mode" data-mode="improve" id="btn-ai-improve">How to Improve</button>
-          <button type="button" class="btn sm" data-action="ai-mode" data-mode="audit" id="btn-ai-audit">Audit Focus</button>
+          <button type="button" class="btn sm" data-action="ai-mode" data-mode="audit" id="btn-ai-audit">Brand &amp; Risk Audit</button>
         </div>
 
         <div id="ai-output-box" class="sub-box" style="font-size:13px;line-height:1.55;"></div>
       </div>
     </section>
 
-    <!-- SECTION 4: SHORT / MID / LONG-TERM GOALS + 1M–5Y TARGET HORIZONS -->
-    <section id="sec-goals" class="card">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow green" id="lbl-goals-eyebrow">SHORT → MID → LONG-TERM SEQUENCE + 1M–5Y HORIZONS</span>
-          <h2 class="section-title" id="lbl-goals-title">Goals &amp; Target Horizons (1M, 3M, 6M, 1Y, 3Y, 5Y)</h2>
-        </div>
-        <span class="badge yellow" id="lbl-seq-rule">1st Short-Term → 2nd Mid-Term → 3rd Long-Term</span>
-      </div>
-
-      <!-- 3 Term Cards -->
-      <div id="term-goals-grid" class="grid-3"></div>
-
-      <!-- 1M–5Y Horizons -->
-      <div class="sub-box" style="margin-top:16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <div id="horizon-tabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-          <button type="button" class="btn sm primary" data-action="add-horizon" id="btn-add-horizon">+ Add Horizon</button>
-        </div>
-        <div id="horizon-detail" style="margin-top:8px;"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: PRIORITIES & REMINDERS -->
-    <section id="sec-priorities" class="grid-split">
-      <!-- Priorities -->
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow red" id="lbl-prio-eyebrow">PRIORITY &amp; PENDING WORKS</span>
-            <h2 class="section-title" id="lbl-prio-title">First / High / Low Priority Queue</h2>
-          </div>
-          <span class="badge red" id="prio-pending-badge">0 Pending</span>
-        </div>
-
-        <div class="inline-form" style="margin-bottom:12px;">
-          <select id="prio-new-level" class="select" style="max-width:145px;">
-            <option value="First">First Priority</option>
-            <option value="High">High Priority</option>
-            <option value="Low">Low Priority</option>
-          </select>
-          <input type="text" id="prio-new-title" class="input" placeholder="Add priority task..." />
-          <button type="button" class="btn primary" data-action="add-priority" id="btn-add-prio">+ Add</button>
-        </div>
-
-        <ul id="priority-list" class="item-list"></ul>
-      </div>
-
-      <!-- Reminders -->
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow yellow" id="lbl-rem-eyebrow">SMART REMINDERS</span>
-            <h2 class="section-title" id="lbl-rem-title">Daily Time-Block Reminders</h2>
-          </div>
-        </div>
-
-        <div class="inline-form" style="margin-bottom:12px;">
-          <input type="text" id="rem-new-time" class="input" style="max-width:115px;font-family:monospace;" placeholder="06:30 AM" />
-          <input type="text" id="rem-new-title" class="input" placeholder="Reminder text..." />
-          <button type="button" class="btn primary" data-action="add-reminder" id="btn-add-rem">+ Add</button>
-        </div>
-
-        <ul id="reminder-list" class="item-list"></ul>
-      </div>
-    </section>
-
-    <!-- SECTION 6: FINISHED TASKS & ACTIVITY HISTORY -->
-    <section id="sec-finished-history" class="grid-2">
-      <div class="card">
-        <div class="section-head">
-          <h2 class="section-title" style="color:var(--green);" id="lbl-fin-title">Finished Tasks &amp; Completed Blocks</h2>
-        </div>
-        <ul id="finished-list" class="item-list"></ul>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <h2 class="section-title" id="lbl-hist-title">Activity History</h2>
-        </div>
-        <ul id="history-list" class="item-list"></ul>
-      </div>
-    </section>
-
-    <!-- APP FOOTER -->
-    <footer style="text-align:center;padding:14px 8px 6px;border-top:1px solid var(--border);font-family:monospace;font-size:11px;font-weight:800;letter-spacing:0.06em;color:var(--ink-muted);">
+    <!-- CLEAN MONOCHROME FOOTER -->
+    <footer style="text-align:center;padding:16px 8px 8px;border-top:1.5px solid var(--border);font-family:monospace;font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--fg-muted);">
       Powered by Natrax Technologies
     </footer>
   </main>
 
-  <!-- FLOATING ROUND B&W ROBOT CHAT BUTTON -->
-  <button type="button" class="fab-robot bot-float" data-action="open-chat" aria-label="Open WHAT NEXT Robot Chat">
+  <!-- FLOATING MONOCHROME SVG ROBOT ASSISTANT BUTTON -->
+  <button type="button" class="fab-robot bot-float" data-action="open-chat" aria-label="Open NATRAX-01 AI Assistant">
     <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-      <circle cx="32" cy="6" r="3.2" fill="#16A34A" />
-      <rect x="12" y="14" width="40" height="36" rx="9" stroke="currentColor" stroke-width="3" fill="var(--bg)" />
-      <rect x="16" y="18" width="32" height="28" rx="6" fill="var(--btn-bg)" />
-      <circle cx="25" cy="29" r="4.5" fill="var(--bg)" />
-      <circle cx="39" cy="29" r="4.5" fill="var(--bg)" />
-      <circle cx="25" cy="29" r="2" fill="#16A34A" class="bot-pupil" />
-      <circle cx="39" cy="29" r="2" fill="#16A34A" class="bot-pupil" />
-      <path d="M24 38.5c2.2 3.2 13.8 3.2 16 0" stroke="#16A34A" stroke-width="3" stroke-linecap="round" />
+      <line x1="32" y1="5" x2="32" y2="13" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      <circle cx="32" cy="5" r="3.4" fill="#16A34A" />
+      <rect x="11" y="13" width="42" height="38" rx="10" stroke="currentColor" stroke-width="3" fill="var(--bg)" />
+      <rect x="15" y="17" width="34" height="30" rx="7" fill="var(--btn-bg)" />
+      <circle cx="25" cy="29" r="4.8" fill="var(--bg)" />
+      <circle cx="39" cy="29" r="4.8" fill="var(--bg)" />
+      <circle cx="25" cy="29" r="2.1" fill="#16A34A" class="bot-pupil" />
+      <circle cx="39" cy="29" r="2.1" fill="#16A34A" class="bot-pupil" />
+      <path d="M23.5 39c2.4 3.4 14.6 3.4 17 0" stroke="#16A34A" stroke-width="3" stroke-linecap="round" />
     </svg>
   </button>
 
-  <!-- BOTTOM NAVIGATION BAR -->
-  <nav class="bottom-nav" aria-label="Bottom Navigation">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn active" data-action="nav" data-nav="home">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
-        </svg>
-        <span id="nav-lbl-home">Home</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-action="nav" data-nav="calendar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="3" y="5" width="18" height="16" rx="2" />
-          <path d="M16 3v4M8 3v4M3 10h18" />
-        </svg>
-        <span id="nav-lbl-calendar">Calendar</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-action="nav" data-nav="finished">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8.5 12.5l2.2 2.2 4.8-4.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span id="nav-lbl-finished">Finished</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-action="nav" data-nav="history">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span id="nav-lbl-history">History</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- MODAL 1: MODULE TILE DETAIL POPUP -->
-  <div id="modal-tile" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-head">
-        <strong id="modal-tile-title" style="font-size:15px;">Module</strong>
-        <button type="button" class="mini-icon-btn" data-action="close-modals">✕</button>
-      </div>
-      <div id="modal-tile-body" style="font-size:13px;display:flex;flex-direction:column;gap:8px;"></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button type="button" class="btn" data-action="close-modals" id="btn-modal-close">Close</button>
-        <button type="button" class="btn primary" data-action="jump-section" id="btn-modal-jump">Go to Section</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: PROFILE & ACCOUNT + BRAND LOCK + WHATSAPP/EMAIL + JSON BACKUP -->
+  <!-- MODAL 1: PROFILE & ACCOUNT MODAL -->
   <div id="modal-profile" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -1297,24 +1157,24 @@
       </div>
 
       <div style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
-        <!-- Core Brand Focus inside Profile Menu -->
+        <!-- User Profile & Brand Focus Lock -->
         <div class="sub-box green-border" style="padding:10px 12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
             <span class="badge green">MOTHER BRAND: NATRAX</span>
             <span class="badge red">5 BRANDS: FROZEN</span>
           </div>
           <div style="font-size:12px;font-weight:800;" id="lbl-prof-brand-lock">
-            Active Products: WHAT NEXT (Primary) &amp; Nidhi AI · Other 5 Startup Brands Frozen
+            Active: WHAT NEXT (Primary) &amp; Nidhi AI · 5 other startup brands temporarily frozen
           </div>
         </div>
 
-        <!-- Other Products Section inside Menu -->
+        <!-- Other Products Section -->
         <div class="sub-box" style="padding:10px 12px;">
           <strong id="lbl-other-products-head">Other Products</strong>
           <div class="list-row" style="padding:8px 10px;">
             <div>
               <strong style="font-size:13px;">Nidhi AI</strong>
-              <div style="font-size:11px;color:var(--ink-muted);" id="lbl-nidhi-sub">Personal Finance &amp; Wealth AI · Powered by Natrax Technologies</div>
+              <div style="font-size:11px;color:var(--fg-muted);" id="lbl-nidhi-sub">Personal Wealth &amp; Finance Tracker · Powered by Natrax Technologies</div>
             </div>
             <span class="badge green">ACTIVE</span>
           </div>
@@ -1325,10 +1185,11 @@
           <input type="text" id="prof-name-input" class="input" />
         </div>
         <div>
-          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-prof-mission">Core Mission &amp; Brand Focus</label>
+          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-prof-mission">Role &amp; Mission</label>
           <input type="text" id="prof-mission-input" class="input" />
         </div>
 
+        <!-- WhatsApp & Email Auto-Summary Toggles + Send Summary Now -->
         <div class="sub-box">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <strong id="lbl-auto-wa">WhatsApp Auto-Summary</strong>
@@ -1338,26 +1199,25 @@
             <strong id="lbl-auto-email">Email Auto-Summary</strong>
             <button type="button" class="btn sm" data-action="toggle-auto-email" id="btn-auto-email">OFF</button>
           </div>
-        </div>
-
-        <div class="sub-box">
-          <strong id="lbl-dispatch-head">Send Overall Summary via WhatsApp or Email</strong>
           <input type="text" id="prof-wa-input" class="input" placeholder="WhatsApp number (e.g. 919876543210)" />
-          <input type="email" id="prof-email-input" class="input" placeholder="Email address (optional)" />
+          <input type="email" id="prof-email-input" class="input" placeholder="Email address" />
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <button type="button" class="btn sm green" data-action="send-wa" id="btn-send-wa">WhatsApp</button>
-            <button type="button" class="btn sm primary" data-action="send-email" id="btn-send-email">Email</button>
-            <button type="button" class="btn sm yellow" data-action="copy-summary" id="btn-copy-sum">Copy</button>
+            <button type="button" class="btn sm green" data-action="send-wa" id="btn-send-wa">Send WhatsApp</button>
+            <button type="button" class="btn sm primary" data-action="send-email" id="btn-send-email">Send Email</button>
+            <button type="button" class="btn sm yellow" data-action="copy-summary" id="btn-copy-sum">Send Summary Now</button>
           </div>
         </div>
 
-        <!-- Local JSON Backup Export / Import -->
+        <!-- Data Backup & Reset Tools -->
         <div class="sub-box">
-          <strong id="lbl-backup-head">Data Backup (JSON Export / Import)</strong>
+          <strong id="lbl-backup-head">Data Backup &amp; Reset Tools</strong>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
             <button type="button" class="btn sm" data-action="export-json" id="btn-export-json">⬇ Export JSON</button>
             <button type="button" class="btn sm" data-action="trigger-import-json" id="btn-import-json">⬆ Import JSON</button>
+            <button type="button" class="btn sm primary" data-action="download-pdf" id="btn-download-pdf">📄 Download PDF</button>
+            <button type="button" class="btn sm" data-action="confirm-reset-all" id="btn-reset-all">↺ Reset Default Plan</button>
           </div>
+          <button type="button" class="btn sm red" data-action="confirm-delete-empty" id="btn-delete-empty" style="width:100%;margin-top:4px;">🗑 Delete All Data (Start Empty)</button>
           <input type="file" id="json-import-file" accept=".json,application/json" class="hidden" />
         </div>
 
@@ -1366,21 +1226,21 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ROBOT CHAT ASSISTANT -->
+  <!-- MODAL 2: INTERACTIVE BILINGUAL AI ASSISTANT DRAWER -->
   <div id="modal-chat" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="width:10px;height:10px;border-radius:999px;background:var(--green);"></span>
-          <strong id="lbl-chat-title" style="font-size:15px;">WHAT NEXT Robot Assistant</strong>
+          <strong id="lbl-chat-title" style="font-size:15px;">NATRAX-01 · AI Assistant</strong>
         </div>
         <button type="button" class="mini-icon-btn" data-action="close-modals">✕</button>
       </div>
 
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn sm" data-action="quick-chat" data-q="next" id="btn-q-next">What Next?</button>
-        <button type="button" class="btn sm" data-action="quick-chat" data-q="30day" id="btn-q-30">30-Day Plan</button>
-        <button type="button" class="btn sm" data-action="quick-chat" data-q="brands" id="btn-q-brands">NATRAX Brand Lock</button>
+        <button type="button" class="btn sm" data-action="quick-chat" data-q="30day" id="btn-q-30">30-Day Roadmap</button>
+        <button type="button" class="btn sm" data-action="quick-chat" data-q="brands" id="btn-q-brands">Brand Lock</button>
       </div>
 
       <div id="chat-log" class="chat-log"></div>
@@ -1392,26 +1252,60 @@
     </div>
   </div>
 
-  <!-- MODAL 4: CUSTOM HORIZON ADD / EDIT MODAL (NO BROWSER PROMPT) -->
-  <div id="modal-horizon" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- MODAL 3: UNIVERSAL NON-BLOCKING EDITOR MODAL -->
+  <div id="modal-item-edit" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <strong id="lbl-hor-modal-title" style="font-size:15px;">Horizon Milestone</strong>
+        <strong id="lbl-item-edit-title" style="font-size:15px;">Edit Item</strong>
         <button type="button" class="mini-icon-btn" data-action="close-modals">✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
-        <div>
-          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-hor-code">Timeframe Code (e.g. 2Y, 10Y)</label>
-          <input type="text" id="hor-code-input" class="input" placeholder="2Y" />
+        <div id="edit-meta-wrap" class="hidden">
+          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-edit-meta">Label / Category</label>
+          <input type="text" id="edit-meta-input" class="input" />
         </div>
         <div>
-          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-hor-desc">Milestone Goal Title</label>
-          <input type="text" id="hor-title-input" class="input" placeholder="Milestone goal..." />
+          <label style="font-weight:800;display:block;margin-bottom:4px;" id="lbl-edit-text">Title / Description</label>
+          <textarea id="edit-text-input" class="textarea"></textarea>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
-          <button type="button" class="btn" data-action="close-modals" id="btn-hor-cancel">Cancel</button>
-          <button type="button" class="btn primary" data-action="save-horizon" id="btn-save-hor">Save</button>
+          <button type="button" class="btn" data-action="close-modals" id="btn-edit-cancel">Cancel</button>
+          <button type="button" class="btn primary" data-action="save-item-edit" id="btn-save-item-edit">Save</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: RESET DEFAULT PLAN CONFIRMATION -->
+  <div id="modal-reset-confirm" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="lbl-reset-modal-title" style="font-size:15px;color:var(--red);">Reset Default Plan?</strong>
+        <button type="button" class="mini-icon-btn" data-action="close-modals">✕</button>
+      </div>
+      <p id="lbl-reset-modal-body" style="margin:0;font-size:13px;line-height:1.5;">
+        Restore all daily blocks, 30-day milestones, goals, horizons, priorities, reminders, notes, and calendar entries back to the default Natrax / WHAT NEXT / Nidhi AI plan?
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-action="close-modals" id="btn-reset-cancel">Cancel</button>
+        <button type="button" class="btn red" data-action="execute-reset-all" id="btn-reset-confirm">Yes, Reset Default Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: DELETE ALL DATA (START EMPTY) CONFIRMATION -->
+  <div id="modal-delete-empty" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="lbl-del-empty-title" style="font-size:15px;color:var(--red);">Delete All Data (Start Empty)?</strong>
+        <button type="button" class="mini-icon-btn" data-action="close-modals">✕</button>
+      </div>
+      <p id="lbl-del-empty-body" style="margin:0;font-size:13px;line-height:1.5;">
+        This will clear all daily routine blocks, 30-day milestones, goals, horizons, priorities, reminders, notes, and calendar entries to 0% so you can enter your own data one by one from scratch.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-action="close-modals" id="btn-del-empty-cancel">Cancel</button>
+        <button type="button" class="btn red" data-action="execute-delete-empty" id="btn-del-empty-confirm">Yes, Delete All &amp; Start Empty</button>
       </div>
     </div>
   </div>
@@ -1420,168 +1314,151 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'natrax_what_next_dashboard_v2';
+      var STORAGE_KEY = 'natrax_what_next_dashboard_v4';
 
       var DEFAULT_STATE = {
         lang: 'ta',
         dark: false,
-        nav: 'home',
         aiMode: 'next',
         calYear: 2026,
         calMonth: 11, // December 2026
         selectedDate: '2026-12-02',
-        activeHorizon: '1M',
-        horizonModalMode: 'add',
-        jumpTarget: 'sec-calendar',
+        editContext: null,
         autoWa: false,
         autoEmail: false,
         profile: {
-          name: 'Shiv Prem Mudaliyar',
-          mission: 'NATRAX (Mother Brand) → WHAT NEXT (Primary) & Nidhi AI · ₹1,000/day Acting Driver · Algo Bot Paper Trading',
+          name: 'Shiv Prem Mudaliyar · Natrax Founder',
+          mission: 'NATRAX (Mother Brand) → WHAT NEXT & Nidhi AI [ACTIVE] · 5 Brands [FROZEN]',
           wa: '',
           email: ''
         },
         dailyBlocks: [
           {
             id: 'db1',
-            stepTa: 'ஸ்டெப் 1 — காலை (வேலைக்கு முன் | 1 மணி நேரம்)',
-            stepEn: 'Step 1 — Morning (Before Work | 1 Hr)',
+            stepTa: '1. காலை (வேலைக்கு முன் | 1 மணி நேரம்)',
+            stepEn: '1. Morning (1 hr before work)',
             tag: 'BUILD BLOCK',
             color: 'green',
-            goalTa: 'அல்கோ பாட் (Algo Bot) பேக்டெஸ்டிங் / பேப்பர் டிரேடிங் மற்றும் WHAT NEXT & நிதி ஏஐ (Nidhi AI) ப்ராடக்ட் வேலைகள்.',
-            goalEn: 'Algo Bot backtesting / paper trading & WHAT NEXT / Nidhi AI product tasks.',
-            ruleTa: 'விதிமுறை: ரியல் பணம் போடாமல் பேப்பர் டிரேடிங் / சிமுலேஷன் மட்டுமே செய்ய வேண்டும்.',
-            ruleEn: 'Rule: Simulation / paper trading only — zero real capital.',
+            goalTa: 'Algo Bot பேக்டெஸ்டிங் / பேப்பர் டிரேடிங் (சிமுலேஷன் மட்டும்) & Nidhi AI ப்ராடக்ட் வேலைகள்.',
+            goalEn: 'Algo Bot backtesting/paper trading (simulation only) & Nidhi AI product tasks.',
             done: false
           },
           {
             id: 'db2',
-            stepTa: 'ஸ்டெப் 2 — பகல் (வேலை நேரம் / டிரைவிங்)',
-            stepEn: 'Step 2 — Daytime (Work Hours / Driving)',
+            stepTa: '2. பகல் (வேலை நேரம்)',
+            stepEn: '2. Daytime (Work hours)',
             tag: 'SURVIVAL BLOCK',
             color: 'yellow',
-            goalTa: 'ஆக்டிங் டிரைவர் வேலை மூலம் தினசரி குறைந்தபட்ச வருமானம் ₹1,000 ஈட்டுவது.',
-            goalEn: 'Acting Driver income focus (Target: ₹1,000/day).',
-            ruleTa: 'விதிமுறை: டிரைவிங்கில் முழு கவனம்; காத்திருக்கும் (Waiting) நேரத்தில் மட்டுமே NATRAX விரைவு நோட்ஸ் எடுக்கவும்.',
-            ruleEn: 'Rule: 100% driving focus; use waiting time only for NATRAX quick notes.',
+            goalTa: 'ஆக்டிங் டிரைவர் வருமானம் (இலக்கு: ₹1,000/நாள்). காத்திருக்கும் நேரத்தில் மட்டுமே Natrax விரைவு நோட்ஸ்.',
+            goalEn: 'Acting Driver income focus (Target: ₹1,000/day). Waiting time only for Natrax quick notes.',
             done: false
           },
           {
             id: 'db3',
-            stepTa: 'ஸ்டெப் 3 — இரவு (வேலை முடிந்த பின் | 1.5 மணி நேரம்)',
-            stepEn: 'Step 3 — Night (After Work | 1.5 Hrs)',
+            stepTa: '3. இரவு (வேலை முடிந்த பின் | 1.5 மணி நேரம்)',
+            stepEn: '3. Night (1.5 hrs after work)',
             tag: 'NATRAX BLOCK',
             color: 'green',
-            goalTa: 'NATRAX தாய் பிராண்டின் கீழ் WHAT NEXT & Nidhi AI லாஞ்ச் மற்றும் மேம்பாட்டு வேலைகள்.',
-            goalEn: 'WHAT NEXT & Nidhi AI execution under NATRAX mother brand.',
-            ruleTa: 'விதிமுறை: ஒரு நாளைக்கு ஒரே ஒரு முக்கியமான டாஸ்க் மட்டுமே முடிக்க வேண்டும்.',
-            ruleEn: 'Rule: Complete strictly 1 main task per day.',
+            goalTa: 'Natrax பிராண்ட் உருவாக்கம் & Nidhi AI லாஞ்ச் செயல்பாடு (ஒரு நாளைக்கு 1 முக்கிய டாஸ்க்).',
+            goalEn: 'Natrax brand building & Nidhi AI launch execution (1 main task/day).',
             done: false
           },
           {
             id: 'db4',
-            stepTa: 'ஸ்டெப் 4 — ஞாயிறு (வாரத்திற்கு ஒருமுறை | 2 மணி நேரம்)',
-            stepEn: 'Step 4 — Sunday (Weekly | 2 Hrs)',
+            stepTa: '4. ஞாயிறு (2 மணி நேரம்)',
+            stepEn: '4. Sunday (2 hrs)',
             tag: 'REVIEW BLOCK',
             color: 'red',
-            goalTa: 'வாராந்திர நிதி தணிக்கை, அல்கோ பாட் செயல்பாடு ஆய்வு, அடுத்த வாரத் திட்டம் & 5-பிராண்ட் ஃப்ரீஸ் சோதனை.',
+            goalTa: 'வாராந்திர நிதி தணிக்கை, Algo Bot செயல்பாடு ஆய்வு, அடுத்த வாரத் திட்டம் & 5-பிராண்ட் ஃப்ரீஸ் சோதனை.',
             goalEn: 'Weekly finance audit, Algo Bot performance review, next week planning & 5-brand freeze check.',
-            ruleTa: 'விதிமுறை: மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகளும் தற்காலிகமாக ஃப்ரீஸ் (Frozen) நிலையிலேயே இருக்க வேண்டும்.',
-            ruleEn: 'Rule: Keep the other 5 startup brands strictly frozen.',
             done: false
           }
         ],
         milestones30: [
           {
             id: 'm1',
-            daysTa: 'கட்டம் 1 (நாட்கள் 1–10)',
-            daysEn: 'Phase 1 (Days 1–10)',
-            titleTa: 'NATRAX கீழ் WHAT NEXT & Nidhi AI பீட்டா டெஸ்ட் மற்றும் லாஞ்ச் தயார்நிலை',
-            titleEn: 'Complete WHAT NEXT & Nidhi AI Beta Test & Launch Readiness under NATRAX',
-            descTa: 'NATRAX பிராண்டின் கீழ் WHAT NEXT மற்றும் நிதி ஏஐ (₹49/மாதம்) ஆப்களை பீட்டா டெஸ்ட் செய்து பப்ளிக் லாஞ்சுக்குத் தயாராக்குவது.',
-            descEn: 'Beta test WHAT NEXT & Nidhi AI under NATRAX and finalize launch readiness for initial subscription cashflow.',
+            daysTa: 'நாட்கள் 1–10',
+            daysEn: 'Days 1–10',
+            titleTa: 'Natrax கீழ் Nidhi AI பீட்டா டெஸ்ட் & ஆரம்ப சப்ஸ்கிரிப்ஷன் வருமானத்திற்கு லாஞ்ச் தயார்நிலை.',
+            titleEn: 'Complete Nidhi AI beta test & launch readiness under Natrax for initial subscription cashflow.',
             progress: 40
           },
           {
             id: 'm2',
-            daysTa: 'கட்டம் 2 (நாட்கள் 11–20)',
-            daysEn: 'Phase 2 (Days 11–20)',
-            titleTa: 'கடுமையான ரிஸ்க் விதிகளுடன் அல்கோ பாட் (Algo Bot) பேப்பர் டிரேடிங் உறுதிப்படுத்தல்',
-            titleEn: 'Validate Custom Algo Bot via Paper Trading with Strict Risk Rules',
-            descTa: 'லைவ் மார்க்கெட் டேட்டாவில் பேப்பர் டிரேடிங் மூலம் வெற்றி விகிதம் & ரிஸ்க் விதிகளை உறுதி செய்வது.',
-            descEn: 'Validate custom Algo Bot via live market paper trading with strict risk management rules.',
+            daysTa: 'நாட்கள் 11–20',
+            daysEn: 'Days 11–20',
+            titleTa: 'கடுமையான ரிஸ்க் விதிகளுடன் லைவ் பேப்பர் டிரேடிங் மூலம் சொந்த Algo Bot-ஐ உறுதிப்படுத்துதல்.',
+            titleEn: 'Validate custom Algo Bot via live paper trading with strict risk rules.',
             progress: 15
           },
           {
             id: 'm3',
-            daysTa: 'கட்டம் 3 (நாட்கள் 21–30)',
-            daysEn: 'Phase 3 (Days 21–30)',
-            titleTa: 'மாதாந்திர மிச்சம் + NATRAX ப்ராடக்ட் வருமானத்திலிருந்து ஆரம்ப சீட் கேப்பிடல்',
-            titleEn: 'Build Initial Algo Bot Seed Capital from Monthly Surplus + NATRAX Revenue',
-            descTa: 'மாதாந்திர பட்ஜெட் மிச்சம் + WHAT NEXT & நிதி ஏஐ வருமானத்தைச் சேர்த்து பாதுகாப்பான ஆரம்ப கேப்பிடல் உருவாக்கம்.',
-            descEn: 'Build initial Algo Bot seed capital from monthly surplus + NATRAX product revenue.',
+            daysTa: 'நாட்கள் 21–30',
+            daysEn: 'Days 21–30',
+            titleTa: 'மாதாந்திர மிச்சம் + Nidhi AI வருமானத்திலிருந்து ஆரம்ப Algo Bot சீட் கேப்பிடல் உருவாக்குதல்.',
+            titleEn: 'Build initial Algo Bot seed capital from monthly surplus + Nidhi AI revenue.',
             progress: 10
           }
         ],
         calendarEvents: [
-          { id: 'c1', date: '2026-12-02', type: 'Plan', title: 'Days 1–10 Focus: WHAT NEXT & Nidhi AI Beta Readiness under NATRAX' },
-          { id: 'c2', date: '2026-12-06', type: 'Meeting', title: 'Sunday Review Block (2 Hrs): Finance Audit, Algo Review & 5-Brand Freeze Check' },
-          { id: 'c3', date: '2026-12-10', type: 'Event', title: 'Phase 1 Milestone: WHAT NEXT & Nidhi AI Launch Readiness under NATRAX' },
-          { id: 'c4', date: '2026-12-20', type: 'Event', title: 'Phase 2 Milestone: Algo Bot Paper Trading Win-Rate Validation' },
-          { id: 'c5', date: '2026-12-30', type: 'Plan', title: 'Phase 3 Milestone: Initial Algo Bot Seed Capital Pool Ready' }
+          { id: 'c1', date: '2026-12-02', type: 'Plan', title: 'Days 1–10: Nidhi AI Beta Test & Launch Readiness under Natrax', done: false },
+          { id: 'c2', date: '2026-12-03', type: 'Plan', title: 'Morning 1 hr Algo Paper Trading + Night 1.5 hrs Natrax Task', done: false },
+          { id: 'c3', date: '2026-12-06', type: 'Meeting', title: 'Sunday 2-hr Audit: Weekly Finance, Algo Review & 5-Brand Freeze Check', done: false },
+          { id: 'c4', date: '2026-12-10', type: 'Event', title: 'Milestone 1 Target: Nidhi AI Launch Ready under Natrax', done: false }
+        ],
+        priorities: [
+          { id: 'p1', level: 'First', text: 'Acting Driver ₹1,000/day income target (100% driving focus)', done: false },
+          { id: 'p2', level: 'First', text: 'Days 1–10: Complete Nidhi AI beta test & launch readiness under Natrax', done: false },
+          { id: 'p3', level: 'High', text: 'Morning 1 hr: Algo Bot backtesting / paper trading (simulation only)', done: false },
+          { id: 'p4', level: 'Low', text: 'Keep 5 other startup brands frozen until Sunday review', done: false }
+        ],
+        reminders: [
+          { id: 'r1', time: '06:30 AM', text: 'Morning (1 hr): Algo Bot Paper Trading & Nidhi AI Tasks', done: false },
+          { id: 'r2', time: '09:00 AM', text: 'Daytime: Acting Driver ₹1,000/day (Waiting time only for Natrax notes)', done: false },
+          { id: 'r3', time: '08:30 PM', text: 'Night (1.5 hrs): Natrax Brand Building & 1 Main Launch Task', done: false },
+          { id: 'r4', time: 'SUN 10:00 AM', text: 'Sunday (2 hrs): Finance Audit, Algo Review & Next Week Plan', done: false }
         ],
         termGoals: {
           short: {
-            pct: 35,
+            pct: 30,
             items: [
-              { id: 'sg1', text: 'Days 1–10: Complete WHAT NEXT & Nidhi AI beta test & launch readiness under NATRAX', done: false },
-              { id: 'sg2', text: 'Days 11–20: Validate custom Algo Bot via paper trading with strict risk rules', done: false },
-              { id: 'sg3', text: 'Days 21–30: Build initial Algo Bot seed capital from surplus + NATRAX product revenue', done: false }
+              { id: 'sg1', text: 'Days 1–10: Launch Nidhi AI under Natrax for initial subscription cashflow', done: false },
+              { id: 'sg2', text: 'Days 11–20: Validate Algo Bot via live paper trading with strict risk rules', done: false },
+              { id: 'sg3', text: 'Days 21–30: Build initial Algo Bot seed capital from surplus + Nidhi AI revenue', done: false }
             ]
           },
           mid: {
             pct: 15,
             items: [
-              { id: 'mg1', text: '3–6M: Scale WHAT NEXT & Nidhi AI users under NATRAX + verified Algo Bot seed capital', done: false },
-              { id: 'mg2', text: 'Maintain ₹1,000/day Acting Driver baseline & reduce debt systematically', done: false }
+              { id: 'mg1', text: 'Scale WHAT NEXT & Nidhi AI active subscribers under Natrax', done: false },
+              { id: 'mg2', text: 'Deploy verified Algo Bot with disciplined seed capital', done: false }
             ]
           },
           long: {
             pct: 10,
             items: [
-              { id: 'lg1', text: 'End of 2027: Profit-backed Coimbatore office & lean NATRAX AI team', done: false },
-              { id: 'lg2', text: '2030+: NATRAX Global AI, Nidhi AI & Robotics ecosystem scale', done: false }
+              { id: 'lg1', text: 'Profit-backed Coimbatore HQ & lean Natrax AI engineering team', done: false },
+              { id: 'lg2', text: 'Natrax Global AI, Finance & Robotics ecosystem scale', done: false }
             ]
           }
         },
-        horizons: {
-          '1M': { title: '30-Day Execution: WHAT NEXT & Nidhi AI Launch under NATRAX + Algo Paper Trade + Seed Capital', progress: 30 },
-          '3M': { title: 'Q1 2027: NATRAX Product Subscription Scale + Verified Algo Deployment', progress: 15 },
-          '6M': { title: 'Mid 2027: Consistent Monthly Surplus & Debt Reduction', progress: 10 },
-          '1Y': { title: 'End of 2027: Profit-Backed Coimbatore Office (NATRAX HQ)', progress: 10 },
-          '3Y': { title: '2029: Multi-Product NATRAX Expansion', progress: 5 },
-          '5Y': { title: '2031: NATRAX Global AI & Robotics Ecosystem Scale', progress: 5 }
-        },
-        priorities: [
-          { id: 'p1', level: 'First', text: 'Daytime Survival: Acting Driver ₹1,000/day income target (100% driving focus)', done: false },
-          { id: 'p2', level: 'First', text: 'Days 1–10: WHAT NEXT (Primary) & Nidhi AI beta test & launch readiness under NATRAX', done: false },
-          { id: 'p3', level: 'High', text: 'Morning 1 Hr: Algo Bot backtesting & paper trading (zero real money)', done: false },
-          { id: 'p4', level: 'High', text: 'Night 1.5 Hrs: Execute 1 main NATRAX (WHAT NEXT / Nidhi AI) task per day', done: false },
-          { id: 'p5', level: 'Low', text: 'Keep other 5 startup brands strictly frozen until Sunday 2-hr review', done: false }
-        ],
-        reminders: [
-          { id: 'r1', time: '06:30 AM', text: 'Morning Build Block (1 Hr): Algo Bot Paper Trading & WHAT NEXT / Nidhi AI Tasks', done: false },
-          { id: 'r2', time: '09:00 AM', text: 'Daytime Survival Block: Acting Driver ₹1,000/day Target (NATRAX notes only when waiting)', done: false },
-          { id: 'r3', time: '08:30 PM', text: 'Night NATRAX Block (1.5 Hrs): Complete 1 Main WHAT NEXT / Nidhi AI Task', done: false },
-          { id: 'r4', time: 'SUN 10:00 AM', text: 'Sunday Review Block (2 Hrs): Finance Audit, Algo Review, Next Week Plan & 5-Brand Freeze Check', done: false }
+        horizons: [
+          { id: 'h1', label: '1 Month', title: 'Nidhi AI Launch + Algo Paper Trade Validation + Initial Seed Capital', progress: 25 },
+          { id: 'h2', label: '6 Months', title: 'Consistent Subscription Cashflow + Debt Reduction Milestone', progress: 15 },
+          { id: 'h3', label: '1 Year', title: 'Profit-Backed Coimbatore Office for Natrax Technologies', progress: 10 },
+          { id: 'h4', label: '3 Years', title: 'Multi-Product Natrax AI & Finance Suite Expansion', progress: 5 },
+          { id: 'h5', label: '5 Years', title: 'Natrax Global AI & Robotics Ecosystem Leadership', progress: 5 }
         ],
         notes: [
-          { id: 'n1', title: 'NATRAX Brand Architecture Lock', body: 'Mother Brand: NATRAX (Natrax Global / Natrax AI). Active Products: WHAT NEXT (Primary Focus) & Nidhi AI. Other 5 brands stay strictly frozen.' },
-          { id: 'n2', title: 'Driving Waiting-Time Rule', body: 'Never trade while driving. Use waiting time only to capture quick NATRAX / WHAT NEXT notes.' }
+          { id: 'n1', title: 'Brand Focus Lock', body: 'Mother Brand: NATRAX. Active Products: WHAT NEXT & Nidhi AI. Freeze 5 other startup brands temporarily.' },
+          { id: 'n2', title: 'Driving Waiting-Time Rule', body: 'Never trade while driving. Capture quick Natrax notes only while waiting.' }
         ],
-        history: ['Initialized WHAT NEXT // Personal AI Dashboard by NATRAX'],
         chat: [
-          { sender: 'bot', textTa: 'வணக்கம் சிவ பிரேம்! NATRAX தாய் பிராண்டின் கீழ் WHAT NEXT (Primary) & Nidhi AI ஆக்டிவ்; மற்ற 5 பிராண்டுகள் ஃப்ரீஸ். அடுத்து என்ன செய்யலாம் என்று கேளுங்கள்!', textEn: 'Vanakkam Shiv Prem! Under NATRAX (Mother Brand), WHAT NEXT (Primary) & Nidhi AI are active while 5 other brands remain frozen. Ask What Next anytime!' }
+          {
+            sender: 'bot',
+            textTa: 'வணக்கம் சிவ பிரேம்! நான் NATRAX-01. NATRAX (தாய் பிராண்ட்) கீழ் WHAT NEXT & Nidhi AI ஆக்டிவ்; மற்ற 5 பிராண்டுகள் ஃப்ரீஸ். அடுத்து என்ன செய்யலாம் என்று கேளுங்கள்!',
+            textEn: 'Vanakkam Shiv Prem! I am NATRAX-01. Under NATRAX (Mother Brand), WHAT NEXT & Nidhi AI are active while 5 other startup brands are frozen. Ask What Next anytime!'
+          }
         ]
       };
 
@@ -1596,7 +1473,18 @@
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return clone(DEFAULT_STATE);
           var parsed = JSON.parse(raw);
-          return Object.assign(clone(DEFAULT_STATE), parsed);
+          var merged = Object.assign(clone(DEFAULT_STATE), parsed);
+          if (Array.isArray(parsed.horizons)) {
+            merged.horizons = parsed.horizons;
+          }
+          if (parsed && parsed.termGoals) {
+            merged.termGoals = {
+              short: Object.assign({ pct: 0, items: [] }, parsed.termGoals.short || {}),
+              mid: Object.assign({ pct: 0, items: [] }, parsed.termGoals.mid || {}),
+              long: Object.assign({ pct: 0, items: [] }, parsed.termGoals.long || {})
+            };
+          }
+          return merged;
         } catch (e) {
           return clone(DEFAULT_STATE);
         }
@@ -1629,13 +1517,6 @@
         }, 2600);
       }
 
-      function logHistory(text) {
-        var now = new Date();
-        var t = now.toTimeString().slice(0, 5);
-        state.history.unshift('[' + t + '] ' + text);
-        if (state.history.length > 25) state.history.length = 25;
-      }
-
       function updateClock() {
         var el = document.getElementById('live-clock');
         if (!el) return;
@@ -1656,19 +1537,32 @@
         }
       }
 
+      /* Dynamic Overall Growth Calculation (returns 0% when emptied) */
       function calcOverallProgress() {
-        var blocksDone = state.dailyBlocks.filter(function (b) { return b.done; }).length;
-        var blocksPct = state.dailyBlocks.length ? (blocksDone / state.dailyBlocks.length) * 100 : 0;
+        var weights = [];
 
-        var m30Sum = state.milestones30.reduce(function (acc, m) { return acc + Number(m.progress || 0); }, 0);
-        var m30Pct = state.milestones30.length ? m30Sum / state.milestones30.length : 0;
+        if (state.dailyBlocks.length > 0) {
+          var bDone = state.dailyBlocks.filter(function (b) { return b.done; }).length;
+          weights.push({ val: (bDone / state.dailyBlocks.length) * 100, w: 0.30 });
+        }
+        if (state.milestones30.length > 0) {
+          var mSum = state.milestones30.reduce(function (s, m) { return s + Number(m.progress || 0); }, 0);
+          weights.push({ val: mSum / state.milestones30.length, w: 0.30 });
+        }
+        var termCount = state.termGoals.short.items.length + state.termGoals.mid.items.length + state.termGoals.long.items.length;
+        if (termCount > 0 || state.termGoals.short.pct > 0 || state.termGoals.mid.pct > 0 || state.termGoals.long.pct > 0) {
+          var tAvg = (Number(state.termGoals.short.pct || 0) + Number(state.termGoals.mid.pct || 0) + Number(state.termGoals.long.pct || 0)) / 3;
+          weights.push({ val: tAvg, w: 0.25 });
+        }
+        if (state.horizons.length > 0) {
+          var hSum = state.horizons.reduce(function (s, h) { return s + Number(h.progress || 0); }, 0);
+          weights.push({ val: hSum / state.horizons.length, w: 0.15 });
+        }
 
-        var termsPct = (Number(state.termGoals.short.pct || 0) + Number(state.termGoals.mid.pct || 0) + Number(state.termGoals.long.pct || 0)) / 3;
-
-        var priosDone = state.priorities.filter(function (p) { return p.done; }).length;
-        var priosPct = state.priorities.length ? (priosDone / state.priorities.length) * 100 : 0;
-
-        return Math.round(blocksPct * 0.35 + m30Pct * 0.3 + termsPct * 0.2 + priosPct * 0.15);
+        if (weights.length === 0) return 0;
+        var totalW = weights.reduce(function (s, item) { return s + item.w; }, 0);
+        var weightedSum = weights.reduce(function (s, item) { return s + item.val * (item.w / totalW); }, 0);
+        return Math.round(weightedSum);
       }
 
       function applyTranslations() {
@@ -1678,84 +1572,105 @@
         var map = {
           'ui-main-title': ta ? 'வாட் நெக்ஸ்ட்?' : 'WHAT NEXT?',
           'ui-subtitle': ta ? 'பர்சனல் AI டேஷ்போர்டு' : 'PERSONAL AI DASHBOARD',
-          'lbl-lang': ta ? 'தமிழ் / EN' : 'EN / தமிழ்',
+          'lbl-lang': ta ? 'EN' : 'தமிழ்',
+          'lbl-theme': state.dark ? (ta ? 'Light' : 'Light') : (ta ? 'Dark' : 'Dark'),
+          'tile-lbl-overall': ta ? 'ஒட்டுமொத்தம்' : 'Overall',
           'tile-lbl-calendar': ta ? 'கேலண்டர்' : 'Calendar',
+          'tile-lbl-routine': ta ? 'ரொட்டீன் & 30D' : 'Routine & 30D',
           'tile-lbl-priorities': ta ? 'முன்னுரிமை' : 'Priorities',
-          'tile-lbl-reminders': ta ? 'ரிமைண்டர்' : 'Reminders',
-          'tile-lbl-goals': ta ? 'இலக்குகள்' : 'Goals & Plan',
-          'tile-lbl-ai': ta ? 'AI பாட்' : 'AI Bot',
-          'tile-lbl-notes': ta ? 'நோட்ஸ்' : 'Notes',
+          'tile-lbl-goals': ta ? 'இலக்குகள்' : 'Goals & Horizons',
+          'tile-lbl-notes': ta ? 'நோட்ஸ் & AI' : 'Notes & AI',
+          'lbl-overall-eyebrow': ta ? 'NATRAX செயல்பாட்டு அளவீடுகள்' : 'NATRAX EXECUTION METRICS',
+          'lbl-overall-title': ta ? 'ஒட்டுமொத்த வளர்ச்சி & சுருக்கம்' : 'Overall Growth & Summary',
+          'lbl-brand-active': ta ? 'NATRAX → WHAT NEXT & NIDHI AI [ACTIVE]' : 'NATRAX → WHAT NEXT & NIDHI AI [ACTIVE]',
+          'lbl-brand-frozen': ta ? '5 பிராண்டுகள் [FROZEN]' : '5 BRANDS [FROZEN]',
           'lbl-overall-progress': ta ? 'ஒட்டுமொத்த வளர்ச்சி & செயல் முன்னேற்றம்' : 'OVERALL GROWTH & EXECUTION PROGRESS',
-          'lbl-summary-badge': ta ? 'ஒட்டுமொத்த சுருக்கம்' : 'OVERALL SUMMARY',
-          'lbl-active-lock': ta ? 'ஆக்டிவ்: NATRAX · WHAT NEXT · NIDHI AI' : 'ACTIVE: NATRAX · WHAT NEXT · NIDHI AI',
-          'lbl-frozen-lock': ta ? 'ஃப்ரீஸ்: 5 பிராண்டுகள்' : 'FROZEN: 5 BRANDS',
-          'lbl-bp-eyebrow': ta ? 'மெயின் பிராண்ட் லாக் · NATRAX (தாய் பிராண்ட்) → WHAT NEXT & NIDHI AI' : 'CORE BRAND LOCK · NATRAX (MOTHER BRAND) → WHAT NEXT & NIDHI AI',
-          'lbl-bp-title': ta ? 'தினசரி டைம்-பிளாக் ஷெட்யூல் & 30-நாள் மைல்கல் ரோட்மேப்' : 'Daily Step-by-Step Routine & 30-Day Execution Roadmap',
-          'btn-reset-daily': ta ? '↺ நாளை ரீசெட் செய்' : '↺ Reset Day',
-          'lbl-focus-mother-tag': ta ? 'தாய் பிராண்ட் · ACTIVE' : 'MOTHER BRAND · ACTIVE',
-          'lbl-focus-mother-desc': ta ? 'NATRAX (Natrax Global / Natrax AI) — முதன்மை தாய் பிராண்ட்' : 'NATRAX (Natrax Global / Natrax AI) — Core Flagship Umbrella Brand',
-          'lbl-focus-active-tag': ta ? 'ஆக்டிவ் ப்ராடக்ட்ஸ் · NATRAX' : 'ACTIVE PRODUCTS · NATRAX',
-          'lbl-focus-active-desc': ta ? '1. WHAT NEXT (முதன்மை கவனம்) & 2. Nidhi AI (₹49/மாதம்) + Algo Bot (Paper Trading Only)' : '1. WHAT NEXT (Primary Focus) & 2. Nidhi AI (₹49/mo Cashflow) + Algo Bot (Paper Trading Only)',
-          'lbl-focus-frozen-tag': ta ? 'மற்ற 5 பிராண்டுகள் · FROZEN' : 'OTHER 5 BRANDS · FROZEN',
-          'lbl-focus-frozen-desc': ta ? 'மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகள் ஃப்ரீஸ் — WHAT NEXT, Nidhi AI & Algo Bot நிலைபெறும் வரை வேறு கவனம் இல்லை' : 'Other 5 Startup Brands Frozen — Zero distraction until WHAT NEXT, Nidhi AI & Algo Bot stabilize',
-          'lbl-m30-eyebrow': ta ? '30-நாள் மைல்கல் ரோட்மேப்' : '30-DAY EXECUTION ROADMAP',
-          'lbl-m30-title': ta ? '30-நாள் கட்டங்கள் (நாட்கள் 1–10 · நாட்கள் 11–20 · நாட்கள் 21–30)' : '30-Day Milestones (Days 1–10 · Days 11–20 · Days 21–30)',
           'lbl-cal-eyebrow': ta ? 'திட்டமிடப்பட்ட கேலண்டர் & அட்டவணை' : 'SYSTEMATIC CALENDAR & SCHEDULE',
           'lbl-cal-title': ta ? 'கேலண்டர் — திட்டம், மீட்டிங், ஈவென்ட் & ஆன்மீகப் பயணம்' : 'Calendar — Plans, Meetings, Events & Spiritual Travel',
           'lbl-selected-day': ta ? 'தேர்ந்தெடுத்த தேதி' : 'SELECTED DATE',
-          'btn-add-cal': ta ? '+ தேர்ந்தெடுத்த தேதியில் சேர்' : '+ Add to Selected Date',
-          'lbl-notes-eyebrow': ta ? 'சேமிக்கப்படும் குறிப்புகள்' : 'PERSISTENT NOTES',
-          'lbl-notes-title': ta ? 'விரைவு நோட்ஸ் & காத்திருப்பு நேர ஐடியாக்கள்' : 'Quick Notes & Waiting-Time Ideas',
-          'btn-save-note': ta ? '+ நோட் சேமி' : '+ Save Note',
+          'btn-add-cal': ta ? '+ என்ட்ரி சேர்' : '+ Add Entry',
+          'lbl-tmr-week-badge': ta ? 'நாளை & அடுத்த 7 நாட்கள்' : 'TOMORROW & NEXT 7 DAYS',
+          'lbl-bp-eyebrow': ta ? 'தினசரி ஸ்டெப்ஸ் & 30-நாள் ரோட்மேப்' : 'DAILY EXECUTION BLOCKS & 30-DAY ROADMAP',
+          'lbl-bp-title': ta ? 'தினசரி ஸ்டெப்-பை-ஸ்டெப் ரொட்டீன் & 30-நாள் மைல்கல்கள்' : 'Daily Step-by-Step Routine & 30-Day Execution Milestones',
+          'btn-add-daily': ta ? '+ ஸ்டெப் சேர்' : '+ Add Step',
+          'btn-reset-daily': ta ? '↺ நாளை ரீசெட் செய்' : '↺ Reset Day',
+          'lbl-m30-eyebrow': ta ? '30-நாள் மைல்கல் கட்டங்கள்' : '30-DAY EXECUTION MILESTONES',
+          'lbl-m30-title': ta ? 'நாட்கள் 1–10 · நாட்கள் 11–20 · நாட்கள் 21–30' : 'Days 1–10 · Days 11–20 · Days 21–30',
+          'btn-add-m30': ta ? '+ கட்டம் சேர்' : '+ Add Phase',
+          'lbl-prio-eyebrow': ta ? 'முக்கிய முன்னுரிமைகள்' : 'TOP PRIORITIES',
+          'lbl-prio-title': ta ? 'முன்னுரிமைப் பட்டியல் (First / High / Low)' : 'Priority Queue (First / High / Low)',
+          'btn-add-prio': ta ? '+ சேர்' : '+ Add',
+          'lbl-rem-eyebrow': ta ? 'தினசரி ரிமைண்டர்கள்' : 'DAILY REMINDERS',
+          'lbl-rem-title': ta ? 'டைம்-பிளாக் ரிமைண்டர்கள்' : 'Time-Block Reminders',
+          'btn-add-rem': ta ? '+ சேர்' : '+ Add',
+          'lbl-goals-eyebrow': ta ? 'SHORT-TERM · MID-TERM · LONG-TERM' : 'SHORT-TERM · MID-TERM · LONG-TERM',
+          'lbl-goals-title': ta ? 'இலக்குகள் & ஹரிசான் (1 மாதம் – 5 ஆண்டுகள்)' : 'Goals & Horizons (1 Month – 5 Years)',
+          'lbl-seq-rule': ta ? '1st Short-Term → 2nd Mid-Term → 3rd Long-Term' : '1st Short-Term → 2nd Mid-Term → 3rd Long-Term',
+          'lbl-hor-eyebrow': ta ? 'கால வரம்பு இலக்குகள்' : 'TARGET HORIZONS',
+          'lbl-hor-title': ta ? '1 மாதம் · 6 மாதங்கள் · 1 ஆண்டு · 3 ஆண்டுகள் · 5 ஆண்டுகள்' : '1 Month · 6 Months · 1 Year · 3 Years · 5 Years',
+          'btn-add-horizon': ta ? '+ ஹரிசான் சேர்' : '+ Add Horizon',
+          'lbl-notes-eyebrow': ta ? 'விரைவு குறிப்புகள்' : 'QUICK SCRATCHPAD NOTES',
+          'lbl-notes-title': ta ? 'Natrax & காத்திருப்பு நேர நோட்ஸ்' : 'Natrax & Waiting-Time Notes',
+          'btn-save-note': ta ? '+ நோட் சேர்' : '+ Add Note',
           'btn-clear-note': ta ? 'அழி' : 'Clear',
-          'lbl-ai-eyebrow': ta ? 'WHAT NEXT AI · வரிசை வழிகாட்டி' : 'WHAT NEXT AI · SEQUENTIAL COACH',
-          'lbl-ai-title': ta ? 'AI ஆலோசனை & கவனம் தணிக்கை' : 'AI Suggestion & Focus Audit',
+          'lbl-ai-eyebrow': ta ? 'NATRAX AI வழிகாட்டி' : 'NATRAX AI COACH',
+          'lbl-ai-title': ta ? 'AI ஆலோசனைகள் & கவனம் ஆய்வு' : 'AI Suggestions & Focus Analysis',
           'btn-ai-next': ta ? 'அடுத்து என்ன?' : 'What Next?',
           'btn-ai-improve': ta ? 'எப்படி மேம்படுத்துவது' : 'How to Improve',
-          'btn-ai-audit': ta ? 'கவனம் தணிக்கை' : 'Audit Focus',
-          'lbl-goals-eyebrow': ta ? 'SHORT → MID → LONG-TERM வரிசை + 1M–5Y இலக்குகள்' : 'SHORT → MID → LONG-TERM SEQUENCE + 1M–5Y HORIZONS',
-          'lbl-goals-title': ta ? 'இலக்குகள் & கால வரம்புகள் (1M, 3M, 6M, 1Y, 3Y, 5Y)' : 'Goals & Target Horizons (1M, 3M, 6M, 1Y, 3Y, 5Y)',
-          'lbl-seq-rule': ta ? 'முதலில் Short-Term → அடுத்து Mid-Term → பின்னர் Long-Term' : '1st Short-Term → 2nd Mid-Term → 3rd Long-Term',
-          'btn-add-horizon': ta ? '+ புதிய ஹரிசான்' : '+ Add Horizon',
-          'lbl-prio-eyebrow': ta ? 'முன்னுரிமை & பெண்டிங் வேலைகள்' : 'PRIORITY & PENDING WORKS',
-          'lbl-prio-title': ta ? 'First / High / Low முன்னுரிமைப் பட்டியல்' : 'First / High / Low Priority Queue',
-          'btn-add-prio': ta ? '+ சேர்' : '+ Add',
-          'lbl-rem-eyebrow': ta ? 'ஸ்மார்ட் ரிமைண்டர்கள்' : 'SMART REMINDERS',
-          'lbl-rem-title': ta ? 'தினசரி டைம்-பிளாக் ரிமைண்டர்கள்' : 'Daily Time-Block Reminders',
-          'btn-add-rem': ta ? '+ சேர்' : '+ Add',
-          'lbl-fin-title': ta ? 'முடிக்கப்பட்ட வேலைகள் & ஸ்டெப்ஸ்' : 'Finished Tasks & Completed Blocks',
-          'lbl-hist-title': ta ? 'செயல்பாட்டு வரலாறு' : 'Activity History',
-          'nav-lbl-home': ta ? 'ஹோம்' : 'Home',
-          'nav-lbl-calendar': ta ? 'கேலண்டர்' : 'Calendar',
-          'nav-lbl-finished': ta ? 'முடிந்தவை' : 'Finished',
-          'nav-lbl-history': ta ? 'வரலாறு' : 'History',
-          'lbl-prof-title': ta ? 'ப்ரொஃபைல் & கணக்கு (NATRAX)' : 'Profile & Account (NATRAX)',
-          'lbl-prof-brand-lock': ta ? 'ஆக்டிவ் ப்ராடக்ட்ஸ்: WHAT NEXT (Primary) & Nidhi AI · மற்ற 5 பிராண்டுகள் ஃப்ரீஸ்' : 'Active Products: WHAT NEXT (Primary) & Nidhi AI · Other 5 Startup Brands Frozen',
+          'btn-ai-audit': ta ? 'பிராண்ட் & ரிஸ்க் ஆய்வு' : 'Brand & Risk Audit',
+          'lbl-prof-title': ta ? 'ப்ரொஃபைல் & கணக்கு' : 'Profile & Account',
+          'lbl-prof-brand-lock': ta ? 'ஆக்டிவ்: WHAT NEXT (Primary) & Nidhi AI · மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகள் தற்காலிகமாக ஃப்ரீஸ்' : 'Active: WHAT NEXT (Primary) & Nidhi AI · 5 other startup brands temporarily frozen',
           'lbl-other-products-head': ta ? 'மற்ற ப்ராடக்ட்ஸ் (Other Products)' : 'Other Products',
-          'lbl-nidhi-sub': ta ? 'பர்சனல் நிதி & செல்வ மேலாண்மை AI · Powered by Natrax Technologies' : 'Personal Finance & Wealth AI · Powered by Natrax Technologies',
-          'lbl-prof-name': ta ? 'பெயர்' : 'Founder Name',
-          'lbl-prof-mission': ta ? 'முக்கிய இலக்கு & பிராண்ட் கவனம்' : 'Core Mission & Brand Focus',
+          'lbl-nidhi-sub': ta ? 'பர்சனல் செல்வம் & நிதி கண்காணிப்பு · Powered by Natrax Technologies' : 'Personal Wealth & Finance Tracker · Powered by Natrax Technologies',
+          'lbl-prof-name': ta ? 'பெயர் & பொறுப்பு' : 'Founder Name',
+          'lbl-prof-mission': ta ? 'இலக்கு & பிராண்ட் கவனம்' : 'Role & Mission',
           'lbl-auto-wa': ta ? 'WhatsApp ஆட்டோ-சம்மரி' : 'WhatsApp Auto-Summary',
           'lbl-auto-email': ta ? 'Email ஆட்டோ-சம்மரி' : 'Email Auto-Summary',
-          'lbl-dispatch-head': ta ? 'WhatsApp அல்லது Email மூலம் சுருக்கம் அனுப்பு' : 'Send Overall Summary via WhatsApp or Email',
-          'lbl-backup-head': ta ? 'டேட்டா பேக்கப் (JSON Export / Import)' : 'Data Backup (JSON Export / Import)',
-          'btn-export-json': ta ? '⬇ JSON பேக்கப் எடு' : '⬇ Export JSON',
-          'btn-import-json': ta ? '⬆ JSON உள்ளிடு' : '⬆ Import JSON',
+          'btn-send-wa': ta ? 'WhatsApp அனுப்பு' : 'Send WhatsApp',
+          'btn-send-email': ta ? 'Email அனுப்பு' : 'Send Email',
+          'btn-copy-sum': ta ? 'இப்போது சம்மரி அனுப்பு' : 'Send Summary Now',
+          'lbl-backup-head': ta ? 'டேட்டா பேக்கப் & ரீசெட் கருவிகள்' : 'Data Backup & Reset Tools',
+          'btn-export-json': ta ? '⬇ Export JSON' : '⬇ Export JSON',
+          'btn-import-json': ta ? '⬆ Import JSON' : '⬆ Import JSON',
+          'btn-download-pdf': ta ? '📄 Download PDF' : '📄 Download PDF',
+          'btn-reset-all': ta ? '↺ Reset Default Plan' : '↺ Reset Default Plan',
+          'btn-delete-empty': ta ? '🗑 Delete All Data (Start Empty)' : '🗑 Delete All Data (Start Empty)',
           'btn-save-prof': ta ? 'ப்ரொஃபைல் சேமி' : 'Save Profile',
-          'lbl-chat-title': ta ? 'WHAT NEXT ரோபோட் உதவியாளர்' : 'WHAT NEXT Robot Assistant',
+          'lbl-chat-title': ta ? 'NATRAX-01 · AI உதவியாளர்' : 'NATRAX-01 · AI Assistant',
           'btn-q-next': ta ? 'அடுத்து என்ன?' : 'What Next?',
-          'btn-q-30': ta ? '30-நாள் திட்டம்' : '30-Day Plan',
-          'btn-q-brands': ta ? 'NATRAX பிராண்ட் லாக்' : 'NATRAX Brand Lock',
+          'btn-q-30': ta ? '30-நாள் ரோட்மேப்' : '30-Day Roadmap',
+          'btn-q-brands': ta ? 'பிராண்ட் லாக்' : 'Brand Lock',
           'btn-send-chat': ta ? 'அனுப்பு' : 'Send',
-          'btn-modal-close': ta ? 'மூடு' : 'Close',
-          'btn-modal-jump': ta ? 'பகுதிக்குச் செல்' : 'Go to Section',
-          'btn-hor-cancel': ta ? 'ரத்து' : 'Cancel',
-          'btn-save-hor': ta ? 'சேமி' : 'Save'
+          'lbl-reset-modal-title': ta ? 'ஆரம்பத் திட்டத்திற்கு மாற்றவா?' : 'Reset Default Plan?',
+          'lbl-reset-modal-body': ta
+            ? 'அனைத்து தினசரி ஸ்டெப்ஸ், 30-நாள் மைல்கல், இலக்குகள், ஹரிசான், முன்னுரிமை, ரிமைண்டர்கள், நோட்ஸ் மற்றும் கேலண்டர் விவரங்களை ஆரம்ப Natrax / WHAT NEXT / Nidhi AI திட்டத்திற்கு மாற்றவா?'
+            : 'Restore all daily blocks, 30-day milestones, goals, horizons, priorities, reminders, notes, and calendar entries back to the default Natrax / WHAT NEXT / Nidhi AI plan?',
+          'btn-reset-cancel': ta ? 'ரத்து' : 'Cancel',
+          'btn-reset-confirm': ta ? 'ஆம், ஆரம்பத் திட்டத்திற்கு மாற்று' : 'Yes, Reset Default Plan',
+          'lbl-del-empty-title': ta ? 'அனைத்து டேட்டாவையும் நீக்கி காலியாகத் தொடங்கவா?' : 'Delete All Data (Start Empty)?',
+          'lbl-del-empty-body': ta
+            ? 'இது அனைத்து தினசரி ஸ்டெப்ஸ், 30-நாள் மைல்கல், இலக்குகள், ஹரிசான், முன்னுரிமை, ரிமைண்டர்கள், நோட்ஸ் மற்றும் கேலண்டர் என்ட்ரிகளை 0% ஆக நீக்கி காலியாக்கும். பிறகு ஒவ்வொன்றாகப் புதிதாக உள்ளிடலாம்.'
+            : 'This will clear all daily routine blocks, 30-day milestones, goals, horizons, priorities, reminders, notes, and calendar entries to 0% so you can enter your own data one by one from scratch.',
+          'btn-del-empty-cancel': ta ? 'ரத்து' : 'Cancel',
+          'btn-del-empty-confirm': ta ? 'ஆம், அனைத்தையும் நீக்கு' : 'Yes, Delete All & Start Empty'
         };
 
         Object.keys(map).forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.textContent = map[id];
+        });
+
+        var phMap = {
+          'cal-new-title': ta ? 'என்ட்ரி தலைப்பு...' : 'Entry title...',
+          'prio-new-title': ta ? 'முன்னுரிமை சேர்...' : 'Add priority...',
+          'rem-new-title': ta ? 'ரிமைண்டர் சேர்...' : 'Add reminder...',
+          'note-title-input': ta ? 'நோட் தலைப்பு...' : 'Note title...',
+          'note-body-input': ta ? 'விரைவு குறிப்பை எழுதவும்...' : 'Write quick note...',
+          'chat-input': ta ? 'அடுத்து என்ன என்று கேளுங்கள்...' : 'Ask what next...'
+        };
+        Object.keys(phMap).forEach(function (id) {
+          var inp = document.getElementById(id);
+          if (inp) inp.placeholder = phMap[id];
         });
       }
 
@@ -1764,29 +1679,134 @@
         var pctEl = document.getElementById('overall-pct');
         var barEl = document.getElementById('overall-bar');
         var sumEl = document.getElementById('overall-summary-text');
+        var twEl = document.getElementById('tomorrow-week-summary');
+        var twRangeEl = document.getElementById('lbl-tmr-week-range');
 
         if (pctEl) pctEl.textContent = pct + '%';
         if (barEl) barEl.style.width = pct + '%';
 
         var blocksDone = state.dailyBlocks.filter(function (b) { return b.done; }).length;
         var nextBlock = state.dailyBlocks.find(function (b) { return !b.done; });
+        var activeGoalsCount =
+          state.termGoals.short.items.filter(function (x) { return !x.done; }).length +
+          state.termGoals.mid.items.filter(function (x) { return !x.done; }).length +
+          state.termGoals.long.items.filter(function (x) { return !x.done; }).length;
         var pendingPrio = state.priorities.filter(function (p) { return !p.done; }).length;
-        var firstPrio = state.priorities.find(function (p) { return !p.done && p.level === 'First'; });
         var ta = state.lang === 'ta';
 
         if (sumEl) {
-          if (ta) {
+          if (state.dailyBlocks.length === 0 && state.milestones30.length === 0 && activeGoalsCount === 0 && state.horizons.length === 0) {
+            sumEl.textContent = ta
+              ? 'டேஷ்போர்டு இப்போது காலியாக (0%) உள்ளது. கீழே உள்ள கேலண்டர், தினசரி ஸ்டெப்ஸ், முன்னுரிமைகள் மற்றும் இலக்குகளில் உங்கள் டேட்டாவை ஒவ்வொன்றாக உள்ளிடவும்.'
+              : 'Dashboard is currently empty (0%). Start entering your Calendar entries, Daily Steps, Priorities, and Goals one by one below.';
+          } else if (ta) {
             sumEl.textContent =
-              'NATRAX (தாய் பிராண்ட்) → WHAT NEXT (Primary) & Nidhi AI | ஒட்டுமொத்த முன்னேற்றம்: ' + pct + '% · இன்றைய ஸ்டெப்ஸ்: ' + blocksDone + '/' + state.dailyBlocks.length +
+              'NATRAX (தாய் பிராண்ட்) → WHAT NEXT & Nidhi AI [ACTIVE] · 5 பிராண்டுகள் [FROZEN] | ' +
+              'முடிந்த ரொட்டீன் ஸ்டெப்ஸ்: ' + blocksDone + '/' + state.dailyBlocks.length +
+              ' · ஆக்டிவ் இலக்குகள்: ' + activeGoalsCount +
               ' · பெண்டிங் முன்னுரிமைகள்: ' + pendingPrio + '. ' +
-              (nextBlock ? 'அடுத்த ஸ்டெப்: ' + nextBlock.stepTa + '. ' : 'இன்றைய 4 ஸ்டெப்ஸ்களும் முடிந்துவிட்டன! ') +
-              (firstPrio ? 'முதல் முன்னுரிமை: ' + firstPrio.text + '.' : '');
+              (nextBlock ? 'அடுத்த ஸ்டெப்: ' + nextBlock.stepTa + '.' : 'இன்றைய ஸ்டெப்ஸ் அனைத்தும் முடிந்தன!');
           } else {
             sumEl.textContent =
-              'NATRAX (Mother Brand) → WHAT NEXT (Primary) & Nidhi AI | Overall Progress: ' + pct + '% · Today\'s Blocks: ' + blocksDone + '/' + state.dailyBlocks.length +
+              'NATRAX (Mother Brand) → WHAT NEXT & Nidhi AI [ACTIVE] · 5 Brands [FROZEN] | ' +
+              'Completed Routine Blocks: ' + blocksDone + '/' + state.dailyBlocks.length +
+              ' · Active Goals: ' + activeGoalsCount +
               ' · Pending Priorities: ' + pendingPrio + '. ' +
-              (nextBlock ? 'Next Block: ' + nextBlock.stepEn + '. ' : 'All 4 daily blocks completed! ') +
-              (firstPrio ? 'First Priority: ' + firstPrio.text + '.' : '');
+              (nextBlock ? 'Next Block: ' + nextBlock.stepEn + '.' : 'All routine blocks completed!');
+          }
+        }
+
+        /* Tomorrow & Next 7 Days Dynamic Summary */
+        var base = new Date(state.selectedDate + 'T00:00:00');
+        if (isNaN(base.getTime())) base = new Date();
+        var tmr = new Date(base);
+        tmr.setDate(base.getDate() + 1);
+        var tmrIso = tmr.toISOString().slice(0, 10);
+        var weekEnd = new Date(base);
+        weekEnd.setDate(base.getDate() + 7);
+        var weekEndIso = weekEnd.toISOString().slice(0, 10);
+
+        if (twRangeEl) twRangeEl.textContent = tmrIso + ' → ' + weekEndIso;
+
+        if (twEl) {
+          var tmrEvents = state.calendarEvents.filter(function (ev) { return ev.date === tmrIso; });
+          var weekEvents = state.calendarEvents.filter(function (ev) { return ev.date > state.selectedDate && ev.date <= weekEndIso; });
+
+          if (ta) {
+            twEl.textContent =
+              'நாளை (' + tmrIso + '): ' +
+              (tmrEvents.length ? tmrEvents.map(function (e) { return '[' + e.type + '] ' + e.title; }).join(', ') : 'தினசரி ஸ்டெப்ஸ் & ₹1,000/நாள் இலக்கு') +
+              ' | அடுத்த 7 நாட்கள் (' + weekEvents.length + ' என்ட்ரிகள்): ' +
+              (weekEvents.length ? weekEvents.slice(0, 3).map(function (e) { return e.date + ' (' + e.title + ')'; }).join(' · ') : 'புதிய நிகழ்வுகள் எதுவும் திட்டமிடப்படவில்லை');
+          } else {
+            twEl.textContent =
+              'Tomorrow (' + tmrIso + '): ' +
+              (tmrEvents.length ? tmrEvents.map(function (e) { return '[' + e.type + '] ' + e.title; }).join(', ') : 'Daily Routine Steps & ₹1,000/day Target') +
+              ' | Next 7 Days (' + weekEvents.length + ' entries): ' +
+              (weekEvents.length ? weekEvents.slice(0, 3).map(function (e) { return e.date + ' (' + e.title + ')'; }).join(' · ') : 'No upcoming entries scheduled yet');
+          }
+        }
+      }
+
+      function renderCalendar() {
+        var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        var mTitle = document.getElementById('cal-month-title');
+        if (mTitle) mTitle.textContent = months[state.calMonth] + ' ' + state.calYear;
+
+        var selLbl = document.getElementById('cal-selected-label');
+        if (selLbl) selLbl.textContent = state.selectedDate;
+
+        var grid = document.getElementById('cal-grid');
+        if (grid) {
+          var firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+          var daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+          var todayIso = '2026-12-02';
+          var html = '';
+
+          for (var i = 0; i < firstDay; i++) {
+            html += '<div class="cal-cell empty"></div>';
+          }
+          for (var d = 1; d <= daysInMonth; d++) {
+            var mm = String(state.calMonth + 1).padStart(2, '0');
+            var dd = String(d).padStart(2, '0');
+            var iso = state.calYear + '-' + mm + '-' + dd;
+            var isSel = iso === state.selectedDate;
+            var isToday = iso === todayIso;
+            var hasEv = state.calendarEvents.some(function (ev) { return ev.date === iso; });
+            html += '<button type="button" class="cal-cell ' + (isToday ? 'today ' : '') + (isSel ? 'selected' : '') + '" data-action="select-date" data-date="' + iso + '">' +
+              '<span>' + d + '</span>' +
+              (hasEv ? '<span class="cal-dot"></span>' : '') +
+              '</button>';
+          }
+          grid.innerHTML = html;
+        }
+
+        var evList = document.getElementById('cal-events-list');
+        if (evList) {
+          var dayEvs = state.calendarEvents.filter(function (ev) { return ev.date === state.selectedDate; });
+          if (!dayEvs.length) {
+            evList.innerHTML = '<li style="font-size:12px;color:var(--fg-muted);padding:6px 0;">' +
+              (state.lang === 'ta' ? 'இந்தத் தேதியில் எந்த நிகழ்வும் இல்லை.' : 'No entries scheduled for this date.') +
+              '</li>';
+          } else {
+            evList.innerHTML = dayEvs.map(function (ev) {
+              var bCls = ev.type === 'Meeting' ? 'yellow' : (ev.type === 'Spiritual Travel' ? 'red' : 'green');
+              return (
+                '<li class="list-row">' +
+                  '<label class="check-row" style="flex:1;min-width:0;">' +
+                    '<input type="checkbox" class="big-check" data-action="toggle-cal" data-id="' + esc(ev.id) + '" ' + (ev.done ? 'checked' : '') + ' />' +
+                    '<div style="min-width:0;flex:1;">' +
+                      '<span class="badge ' + bCls + '" style="margin-right:6px;">' + esc(ev.type) + '</span>' +
+                      '<span style="font-size:12.5px;font-weight:700;word-break:break-word;" class="' + (ev.done ? 'strike' : '') + '">' + esc(ev.title) + '</span>' +
+                    '</div>' +
+                  '</label>' +
+                  '<div class="row-actions">' +
+                    '<button type="button" class="mini-icon-btn" data-action="edit-cal" data-id="' + esc(ev.id) + '" aria-label="Edit entry">✎</button>' +
+                    '<button type="button" class="mini-icon-btn del" data-action="del-cal" data-id="' + esc(ev.id) + '" aria-label="Delete entry">✕</button>' +
+                  '</div>' +
+                '</li>'
+              );
+            }).join('');
           }
         }
       }
@@ -1796,30 +1816,43 @@
         var doneCount = state.dailyBlocks.filter(function (b) { return b.done; }).length;
         var badge = document.getElementById('daily-done-badge');
         if (badge) {
-          badge.textContent = ta ? (doneCount + '/' + state.dailyBlocks.length + ' முடிந்தது') : (doneCount + '/' + state.dailyBlocks.length + ' Blocks Done');
+          badge.textContent = ta ? (doneCount + '/' + state.dailyBlocks.length + ' முடிந்தது') : (doneCount + '/' + state.dailyBlocks.length + ' Done');
         }
 
         var blocksWrap = document.getElementById('daily-blocks-container');
         if (blocksWrap) {
-          blocksWrap.innerHTML = state.dailyBlocks.map(function (b) {
-            var step = ta ? b.stepTa : b.stepEn;
-            var goal = ta ? b.goalTa : b.goalEn;
-            var rule = ta ? b.ruleTa : b.ruleEn;
-            var badgeCls = b.color === 'green' ? 'green' : (b.color === 'yellow' ? 'yellow' : 'red');
-            return (
-              '<div class="sub-box ' + (b.done ? 'done-border' : '') + '">' +
-                '<label class="check-row">' +
-                  '<input type="checkbox" class="big-check" data-action="toggle-block" data-id="' + esc(b.id) + '" ' + (b.done ? 'checked' : '') + ' />' +
-                  '<div>' +
-                    '<span class="badge ' + badgeCls + '">' + esc(b.tag) + '</span>' +
-                    '<div style="font-size:13px;font-weight:800;margin-top:5px;" class="' + (b.done ? 'strike' : '') + '">' + esc(step) + '</div>' +
+          if (!state.dailyBlocks.length) {
+            blocksWrap.innerHTML =
+              '<div class="sub-box" style="grid-column:1/-1;text-align:center;padding:18px;">' +
+                '<div style="font-size:13px;font-weight:700;color:var(--fg-muted);">' +
+                  (ta ? 'தினசரி ஸ்டெப்ஸ் காலியாக உள்ளது. "+ ஸ்டெப் சேர்" அழுத்தி ஒவ்வொன்றாக உள்ளிடவும்.' : 'No daily routine steps yet. Click "+ Add Step" above to enter your steps one by one.') +
+                '</div>' +
+              '</div>';
+          } else {
+            blocksWrap.innerHTML = state.dailyBlocks.map(function (b) {
+              var step = ta ? b.stepTa : b.stepEn;
+              var goal = ta ? b.goalTa : b.goalEn;
+              var badgeCls = b.color === 'green' ? 'green' : (b.color === 'yellow' ? 'yellow' : 'red');
+              return (
+                '<div class="sub-box ' + (b.done ? 'done-border' : '') + '">' +
+                  '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+                    '<label class="check-row" style="flex:1;min-width:0;">' +
+                      '<input type="checkbox" class="big-check" data-action="toggle-block" data-id="' + esc(b.id) + '" ' + (b.done ? 'checked' : '') + ' />' +
+                      '<div>' +
+                        '<span class="badge ' + badgeCls + '">' + esc(b.tag) + '</span>' +
+                        '<div style="font-size:13.5px;font-weight:800;margin-top:5px;" class="' + (b.done ? 'strike' : '') + '">' + esc(step) + '</div>' +
+                      '</div>' +
+                    '</label>' +
+                    '<div class="row-actions">' +
+                      '<button type="button" class="mini-icon-btn" data-action="edit-daily-block" data-id="' + esc(b.id) + '" aria-label="Edit step">✎</button>' +
+                      '<button type="button" class="mini-icon-btn del" data-action="del-daily-block" data-id="' + esc(b.id) + '" aria-label="Delete step">✕</button>' +
+                    '</div>' +
                   '</div>' +
-                '</label>' +
-                '<div style="font-size:12.5px;font-weight:700;">' + esc(goal) + '</div>' +
-                '<div style="font-size:11.5px;color:var(--ink-muted);padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg);">' + esc(rule) + '</div>' +
-              '</div>'
-            );
-          }).join('');
+                  '<div style="font-size:12.5px;font-weight:700;color:var(--fg-muted);">' + esc(goal) + '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
         }
 
         var avg30 = state.milestones30.length
@@ -1830,88 +1863,191 @@
 
         var m30Wrap = document.getElementById('milestones-30-container');
         if (m30Wrap) {
-          m30Wrap.innerHTML = state.milestones30.map(function (m, idx) {
-            var days = ta ? m.daysTa : m.daysEn;
-            var title = ta ? m.titleTa : m.titleEn;
-            var desc = ta ? m.descTa : m.descEn;
-            var bCls = idx === 0 ? 'green' : (idx === 1 ? 'yellow' : 'mono');
-            var fCls = idx === 0 ? '' : (idx === 1 ? 'yellow' : 'mono');
-            var val = Number(m.progress || 0);
-            return (
-              '<div class="sub-box">' +
-                '<div>' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
-                    '<span class="badge ' + bCls + '">' + esc(days) + '</span>' +
-                    '<strong style="font-family:monospace;font-size:12px;">' + val + '%</strong>' +
+          if (!state.milestones30.length) {
+            m30Wrap.innerHTML =
+              '<div class="sub-box" style="grid-column:1/-1;text-align:center;padding:18px;">' +
+                '<div style="font-size:13px;font-weight:700;color:var(--fg-muted);">' +
+                  (ta ? '30-நாள் மைல்கல் கட்டங்கள் இல்லை. "+ கட்டம் சேர்" அழுத்திச் சேர்க்கவும்.' : 'No 30-day milestone phases yet. Click "+ Add Phase" to create one.') +
+                '</div>' +
+              '</div>';
+          } else {
+            m30Wrap.innerHTML = state.milestones30.map(function (m, idx) {
+              var days = ta ? m.daysTa : m.daysEn;
+              var title = ta ? m.titleTa : m.titleEn;
+              var bCls = idx === 0 ? 'green' : (idx === 1 ? 'yellow' : 'mono');
+              var fCls = idx === 0 ? '' : (idx === 1 ? 'yellow' : 'mono');
+              var val = Number(m.progress || 0);
+              return (
+                '<div class="sub-box">' +
+                  '<div>' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+                      '<span class="badge ' + bCls + '">' + esc(days) + '</span>' +
+                      '<div style="display:flex;align-items:center;gap:4px;">' +
+                        '<strong style="font-family:monospace;font-size:12px;margin-right:4px;">' + val + '%</strong>' +
+                        '<button type="button" class="mini-icon-btn" data-action="edit-m30" data-id="' + esc(m.id) + '" aria-label="Edit phase">✎</button>' +
+                        '<button type="button" class="mini-icon-btn del" data-action="del-m30" data-id="' + esc(m.id) + '" aria-label="Delete phase">✕</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div style="font-size:13px;font-weight:800;margin-top:8px;">' + esc(title) + '</div>' +
                   '</div>' +
-                  '<div style="font-size:13px;font-weight:800;margin-top:7px;">' + esc(title) + '</div>' +
-                  '<p style="font-size:12px;color:var(--ink-muted);margin:6px 0 0;">' + esc(desc) + '</p>' +
-                '</div>' +
-                '<div>' +
-                  '<div class="progress-track"><div class="progress-fill ' + fCls + '" style="width:' + val + '%"></div></div>' +
-                  '<input type="range" min="0" max="100" value="' + val + '" data-action="slide-m30" data-id="' + esc(m.id) + '" aria-label="' + esc(title) + '" />' +
-                '</div>' +
-              '</div>'
-            );
-          }).join('');
+                  '<div>' +
+                    '<div class="progress-track"><div class="progress-fill ' + fCls + '" style="width:' + val + '%"></div></div>' +
+                    '<input type="range" min="0" max="100" value="' + val + '" data-action="slide-m30" data-id="' + esc(m.id) + '" aria-label="' + esc(days) + '" />' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
         }
       }
 
-      function renderCalendar() {
-        var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        var titleEl = document.getElementById('cal-month-title');
-        if (titleEl) titleEl.textContent = monthNames[state.calMonth] + ' ' + state.calYear;
+      function renderPrioritiesAndReminders() {
+        var pendingCount = state.priorities.filter(function (p) { return !p.done; }).length;
+        var badge = document.getElementById('prio-pending-badge');
+        if (badge) badge.textContent = pendingCount + (state.lang === 'ta' ? ' பெண்டிங்' : ' Pending');
 
-        var firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
-        var daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-        var grid = document.getElementById('cal-grid');
-
-        if (grid) {
-          var cells = [];
-          for (var i = 0; i < firstDay; i++) {
-            cells.push('<div class="cal-cell empty"></div>');
-          }
-          for (var d = 1; d <= daysInMonth; d++) {
-            var mm = String(state.calMonth + 1).padStart(2, '0');
-            var dd = String(d).padStart(2, '0');
-            var iso = state.calYear + '-' + mm + '-' + dd;
-            var hasEvent = state.calendarEvents.some(function (ev) { return ev.date === iso; });
-            var isSel = state.selectedDate === iso;
-            cells.push(
-              '<button type="button" class="cal-cell ' + (isSel ? 'selected' : '') + '" data-action="select-date" data-date="' + iso + '">' +
-                '<span>' + d + '</span>' +
-                (hasEvent ? '<span class="cal-dot"></span>' : '') +
-              '</button>'
-            );
-          }
-          grid.innerHTML = cells.join('');
-        }
-
-        var selLbl = document.getElementById('cal-selected-label');
-        if (selLbl) selLbl.textContent = state.selectedDate;
-
-        var list = document.getElementById('cal-events-list');
-        if (list) {
-          var dayItems = state.calendarEvents.filter(function (ev) { return ev.date === state.selectedDate; });
-          if (!dayItems.length) {
-            list.innerHTML = '<li style="font-size:12px;color:var(--ink-muted);">' +
-              (state.lang === 'ta' ? 'இந்தத் தேதியில் நிகழ்வுகள் இல்லை. கீழே சேர்க்கவும்.' : 'No scheduled items on this date. Add one below.') +
+        var pList = document.getElementById('priority-list');
+        if (pList) {
+          if (!state.priorities.length) {
+            pList.innerHTML = '<li style="font-size:12px;color:var(--fg-muted);">' +
+              (state.lang === 'ta' ? 'முன்னுரிமைகள் காலியாக உள்ளன. மேலே புதிதாகச் சேர்க்கவும்.' : 'No priorities yet. Add your first priority above.') +
               '</li>';
           } else {
-            list.innerHTML = dayItems.map(function (ev) {
-              var bCls = ev.type === 'Meeting' ? 'yellow' : (ev.type === 'Event' ? 'green' : 'mono');
+            pList.innerHTML = state.priorities.map(function (p) {
+              var bCls = p.level === 'First' ? 'red' : (p.level === 'High' ? 'yellow' : 'green');
               return (
                 '<li class="list-row">' +
-                  '<div style="font-size:12px;">' +
-                    '<span class="badge ' + bCls + '" style="margin-right:6px;">' + esc(ev.type) + '</span>' +
-                    '<strong>' + esc(ev.title) + '</strong>' +
+                  '<label class="check-row" style="flex:1;min-width:0;">' +
+                    '<input type="checkbox" class="big-check" data-action="toggle-prio" data-id="' + esc(p.id) + '" ' + (p.done ? 'checked' : '') + ' />' +
+                    '<div>' +
+                      '<span class="badge ' + bCls + '" style="margin-right:6px;">' + esc(p.level) + '</span>' +
+                      '<span style="font-size:12.5px;font-weight:700;" class="' + (p.done ? 'strike' : '') + '">' + esc(p.text) + '</span>' +
+                    '</div>' +
+                  '</label>' +
+                  '<div class="row-actions">' +
+                    '<button type="button" class="mini-icon-btn" data-action="edit-prio" data-id="' + esc(p.id) + '" aria-label="Edit priority">✎</button>' +
+                    '<button type="button" class="mini-icon-btn del" data-action="del-prio" data-id="' + esc(p.id) + '" aria-label="Delete priority">✕</button>' +
                   '</div>' +
-                  '<button type="button" class="mini-icon-btn del" data-action="del-cal" data-id="' + esc(ev.id) + '" aria-label="Delete event">✕</button>' +
                 '</li>'
               );
             }).join('');
           }
         }
+
+        var rList = document.getElementById('reminder-list');
+        if (rList) {
+          if (!state.reminders.length) {
+            rList.innerHTML = '<li style="font-size:12px;color:var(--fg-muted);">' +
+              (state.lang === 'ta' ? 'ரிமைண்டர்கள் காலியாக உள்ளன. மேலே சேர்க்கவும்.' : 'No reminders yet. Add your first reminder above.') +
+              '</li>';
+          } else {
+            rList.innerHTML = state.reminders.map(function (r) {
+              return (
+                '<li class="list-row">' +
+                  '<label class="check-row" style="flex:1;min-width:0;">' +
+                    '<input type="checkbox" class="big-check" data-action="toggle-rem" data-id="' + esc(r.id) + '" ' + (r.done ? 'checked' : '') + ' />' +
+                    '<div>' +
+                      '<span class="badge outline" style="margin-right:6px;">' + esc(r.time) + '</span>' +
+                      '<span style="font-size:12.5px;font-weight:700;" class="' + (r.done ? 'strike' : '') + '">' + esc(r.text) + '</span>' +
+                    '</div>' +
+                  '</label>' +
+                  '<div class="row-actions">' +
+                    '<button type="button" class="mini-icon-btn" data-action="edit-rem" data-id="' + esc(r.id) + '" aria-label="Edit reminder">✎</button>' +
+                    '<button type="button" class="mini-icon-btn del" data-action="del-rem" data-id="' + esc(r.id) + '" aria-label="Delete reminder">✕</button>' +
+                  '</div>' +
+                '</li>'
+              );
+            }).join('');
+          }
+        }
+      }
+
+      function renderTermGoals() {
+        var grid = document.getElementById('term-goals-grid');
+        if (!grid) return;
+        var ta = state.lang === 'ta';
+
+        var configs = [
+          { key: 'short', badge: ta ? 'SHORT-TERM' : 'SHORT-TERM', ph: ta ? 'Short-Term இலக்கு...' : 'Add Goal...', bCls: 'green', fCls: '' },
+          { key: 'mid', badge: ta ? 'MID-TERM' : 'MID-TERM', ph: ta ? 'Mid-Term இலக்கு...' : 'Add Goal...', bCls: 'yellow', fCls: 'yellow' },
+          { key: 'long', badge: ta ? 'LONG-TERM' : 'LONG-TERM', ph: ta ? 'Long-Term இலக்கு...' : 'Add Goal...', bCls: 'mono', fCls: 'mono' }
+        ];
+
+        grid.innerHTML = configs.map(function (cfg) {
+          var group = state.termGoals[cfg.key];
+          var pct = Number(group.pct || 0);
+          var itemsHtml = group.items.map(function (it) {
+            return (
+              '<li class="list-row" style="padding:8px 10px;">' +
+                '<label class="check-row" style="flex:1;min-width:0;">' +
+                  '<input type="checkbox" class="big-check" data-action="toggle-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '" ' + (it.done ? 'checked' : '') + ' />' +
+                  '<span style="font-size:12px;font-weight:700;word-break:break-word;" class="' + (it.done ? 'strike' : '') + '">' + esc(it.text) + '</span>' +
+                '</label>' +
+                '<div class="row-actions">' +
+                  '<button type="button" class="mini-icon-btn" data-action="edit-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '" aria-label="Edit goal">✎</button>' +
+                  '<button type="button" class="mini-icon-btn del" data-action="del-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '" aria-label="Delete goal">✕</button>' +
+                '</div>' +
+              '</li>'
+            );
+          }).join('');
+
+          return (
+            '<div class="sub-box">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                  '<span class="badge ' + cfg.bCls + '">' + cfg.badge + '</span>' +
+                  '<strong style="font-family:monospace;font-size:12px;">' + pct + '%</strong>' +
+                '</div>' +
+                '<div class="progress-track"><div class="progress-fill ' + cfg.fCls + '" style="width:' + pct + '%"></div></div>' +
+                '<input type="range" min="0" max="100" value="' + pct + '" data-action="slide-term" data-term="' + cfg.key + '" aria-label="' + cfg.badge + ' progress" />' +
+                '<ul class="item-list" style="margin-top:6px;">' + itemsHtml + '</ul>' +
+              '</div>' +
+              '<div class="inline-form" style="margin-top:8px;">' +
+                '<input type="text" id="term-input-' + cfg.key + '" class="input" style="min-width:110px;" placeholder="' + esc(cfg.ph) + '" />' +
+                '<button type="button" class="btn sm primary" data-action="add-term-item" data-term="' + cfg.key + '">+ Add Goal</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderHorizons() {
+        var wrap = document.getElementById('horizons-list');
+        if (!wrap) return;
+        var ta = state.lang === 'ta';
+
+        if (!state.horizons.length) {
+          wrap.innerHTML =
+            '<div class="sub-box" style="grid-column:1/-1;text-align:center;padding:16px;">' +
+              '<div style="font-size:12.5px;font-weight:700;color:var(--fg-muted);">' +
+                (ta ? 'ஹரிசான் இலக்குகள் இல்லை. "+ ஹரிசான் சேர்" அழுத்தி 1 Month – 5 Years இலக்குகளைச் சேர்க்கவும்.' : 'No horizons yet. Click "+ Add Horizon" to add your 1 Month – 5 Years targets.') +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        wrap.innerHTML = state.horizons.map(function (h) {
+          var hp = Number(h.progress || 0);
+          return (
+            '<div class="sub-box">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                  '<span class="badge green">' + esc(h.label) + '</span>' +
+                  '<div style="display:flex;align-items:center;gap:4px;">' +
+                    '<strong style="font-family:monospace;font-size:12px;margin-right:4px;">' + hp + '%</strong>' +
+                    '<button type="button" class="mini-icon-btn" data-action="edit-horizon" data-id="' + esc(h.id) + '" aria-label="Edit horizon">✎</button>' +
+                    '<button type="button" class="mini-icon-btn del" data-action="del-horizon" data-id="' + esc(h.id) + '" aria-label="Delete horizon">✕</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="font-size:13px;font-weight:800;margin-top:8px;">' + esc(h.title) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<div class="progress-track"><div class="progress-fill" style="width:' + hp + '%"></div></div>' +
+                '<input type="range" min="0" max="100" value="' + hp + '" data-action="slide-horizon" data-id="' + esc(h.id) + '" aria-label="' + esc(h.label) + '" />' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
       }
 
       function renderNotes() {
@@ -1920,16 +2056,22 @@
 
         var list = document.getElementById('notes-list');
         if (list) {
+          if (!state.notes.length) {
+            list.innerHTML = '<li style="font-size:12px;color:var(--fg-muted);">' +
+              (state.lang === 'ta' ? 'நோட்ஸ் எதுவும் இல்லை. மேலே புதிதாகச் சேர்க்கவும்.' : 'No notes yet. Add your first note above.') +
+              '</li>';
+            return;
+          }
           list.innerHTML = state.notes.map(function (n) {
             return (
               '<li class="list-row" style="align-items:flex-start;">' +
                 '<div style="min-width:0;flex:1;">' +
                   '<div style="font-size:13px;font-weight:800;">' + esc(n.title) + '</div>' +
-                  '<div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">' + esc(n.body) + '</div>' +
+                  '<div style="font-size:12px;color:var(--fg-muted);margin-top:3px;">' + esc(n.body) + '</div>' +
                 '</div>' +
                 '<div class="row-actions">' +
-                  '<button type="button" class="mini-icon-btn" data-action="edit-note" data-id="' + esc(n.id) + '">✎</button>' +
-                  '<button type="button" class="mini-icon-btn del" data-action="del-note" data-id="' + esc(n.id) + '">✕</button>' +
+                  '<button type="button" class="mini-icon-btn" data-action="edit-note" data-id="' + esc(n.id) + '" aria-label="Edit note">✎</button>' +
+                  '<button type="button" class="mini-icon-btn del" data-action="del-note" data-id="' + esc(n.id) + '" aria-label="Delete note">✕</button>' +
                 '</div>' +
               '</li>'
             );
@@ -1953,177 +2095,28 @@
         var ta = state.lang === 'ta';
         var nextBlock = state.dailyBlocks.find(function (b) { return !b.done; });
         var pct = calcOverallProgress();
+        var isEmpty = state.dailyBlocks.length === 0 && state.milestones30.length === 0 && state.priorities.length === 0;
+
+        if (isEmpty) {
+          box.innerHTML = ta
+            ? '<strong>புதிய தொடக்கம் (0%):</strong><br>• <strong>படி 1:</strong> மேலே உள்ள <em>தினசரி ரொட்டீன்</em> பகுதியில் உங்கள் காலை, பகல், இரவு மற்றும் ஞாயிறு ஸ்டெப்ஸ்களை <strong>+ ஸ்டெப் சேர்</strong> மூலம் உள்ளிடவும்.<br>• <strong>படி 2:</strong> <em>30-நாள் மைல்கல்</em> கட்டங்களைச் சேர்க்கவும்.<br>• <strong>படி 3:</strong> உங்கள் முதல் முன்னுரிமை வேலை மற்றும் Short-Term இலக்கை உள்ளிடவும்.'
+            : '<strong>Fresh Empty Slate (0%):</strong><br>• <strong>Step 1:</strong> Add your Morning, Daytime, Night, and Sunday blocks in <em>Daily Routine</em> using <strong>+ Add Step</strong>.<br>• <strong>Step 2:</strong> Add your <em>30-Day Execution Milestones</em>.<br>• <strong>Step 3:</strong> Enter your Top Priorities and Short-Term goals one by one.';
+          return;
+        }
 
         if (state.aiMode === 'improve') {
           box.innerHTML = ta
-            ? '<strong>எப்படி மேம்படுத்துவது (' + pct + '%):</strong><br>• <strong>1. Short-Term முதலில்:</strong> Days 1–10 NATRAX கீழ் WHAT NEXT &amp; Nidhi AI பீட்டா டெஸ்ட் முடித்த பிறகே Mid-Term விரிவாக்கத்திற்குச் செல்லவும்.<br>• <strong>2. Paper Trading Only:</strong> அல்கோ பாட்டில் ரியல் பணம் போடாமல் 20 நாட்கள் விதிமுறைகளைச் சோதிக்கவும்.<br>• <strong>3. Waiting Time Rule:</strong> டிரைவிங் காத்திருப்பு நேரத்தில் மட்டும் NATRAX / WHAT NEXT நோட்ஸ் எடுக்கவும்.'
-            : '<strong>How to Improve (' + pct + '%):</strong><br>• <strong>1. Short-Term First:</strong> Finish Days 1–10 WHAT NEXT &amp; Nidhi AI launch under NATRAX before scaling Mid-Term goals.<br>• <strong>2. Paper Trading Only:</strong> Validate Algo Bot win-rate &amp; risk rules for 20 days with zero real money.<br>• <strong>3. Waiting-Time Discipline:</strong> Capture NATRAX quick notes only during driving waiting intervals.';
+            ? '<strong>எப்படி மேம்படுத்துவது (' + pct + '%):</strong><br>• <strong>1. Short-Term முதலில்:</strong> Days 1–10 Natrax கீழ் Nidhi AI பீட்டா டெஸ்ட் & லாஞ்ச் தயார்நிலையை முடித்த பிறகே Mid-Term இலக்குகளுக்குச் செல்லவும்.<br>• <strong>2. Simulation Only:</strong> Algo Bot-ல் ரியல் பணம் போடாமல் கடுமையான ரிஸ்க் விதிகளுடன் லைவ் பேப்பர் டிரேடிங் செய்யவும்.<br>• <strong>3. Waiting Time Rule:</strong> டிரைவிங் காத்திருப்பு நேரத்தில் மட்டுமே Natrax விரைவு நோட்ஸ் எடுக்கவும்.'
+            : '<strong>How to Improve (' + pct + '%):</strong><br>• <strong>1. Short-Term First:</strong> Complete Days 1–10 Nidhi AI beta test & launch readiness under Natrax before scaling Mid-Term goals.<br>• <strong>2. Simulation Only:</strong> Validate Algo Bot via live paper trading with strict risk rules before any real capital.<br>• <strong>3. Waiting-Time Discipline:</strong> Use driving waiting intervals strictly for Natrax quick notes.';
         } else if (state.aiMode === 'audit') {
           box.innerHTML = ta
-            ? '<strong>கவனம் தணிக்கை (NATRAX Brand Lock Audit):</strong><br>• <strong>MOTHER BRAND:</strong> NATRAX (Natrax Global / Natrax AI).<br>• <strong>ACTIVE PRODUCTS:</strong> WHAT NEXT (Primary Focus) &amp; Nidhi AI.<br>• <strong>FROZEN:</strong> மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகள் ஞாயிறு 2-மணி நேர ஆய்வு வரை முழுமையாக நிறுத்தி வைக்கப்பட்டுள்ளன.<br>• <strong>வரிசை விதி:</strong> முதலில் Short-Term → அடுத்து Mid-Term → பின்னர் Long-Term.'
-            : '<strong>Focus &amp; NATRAX Brand Lock Audit:</strong><br>• <strong>MOTHER BRAND:</strong> NATRAX (Natrax Global / Natrax AI).<br>• <strong>ACTIVE PRODUCTS:</strong> WHAT NEXT (Primary Focus) &amp; Nidhi AI.<br>• <strong>FROZEN:</strong> Other 5 startup brands remain strictly paused until Sunday\'s 2-hr review.<br>• <strong>Sequence Rule:</strong> Finish Short-Term → Then Mid-Term → Then Long-Term.';
+            ? '<strong>பிராண்ட் & ரிஸ்க் ஆய்வு (Natrax Brand Lock):</strong><br>• <strong>MOTHER BRAND:</strong> NATRAX.<br>• <strong>ACTIVE PRODUCTS:</strong> WHAT NEXT &amp; Nidhi AI.<br>• <strong>FROZEN:</strong> மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகள் தற்காலிகமாக நிறுத்தி வைக்கப்பட்டுள்ளன.<br>• <strong>இரவு விதி:</strong> வேலை முடிந்த பின் 1.5 மணி நேரத்தில் ஒரு நாளைக்கு 1 முக்கிய டாஸ்க் மட்டுமே செய்யவும்.'
+            : '<strong>Brand &amp; Risk Audit (Natrax Lock):</strong><br>• <strong>MOTHER BRAND:</strong> NATRAX.<br>• <strong>ACTIVE PRODUCTS:</strong> WHAT NEXT &amp; Nidhi AI.<br>• <strong>FROZEN:</strong> 5 other startup brands remain temporarily frozen.<br>• <strong>Night Rule:</strong> Execute strictly 1 main launch/brand task during your 1.5-hr night window.';
         } else {
-          var nextTitle = nextBlock ? (ta ? nextBlock.stepTa : nextBlock.stepEn) : (ta ? 'இன்றைய 4 ஸ்டெப்ஸ் முடிந்துவிட்டன!' : 'All 4 daily blocks done!');
+          var nextTitle = nextBlock ? (ta ? nextBlock.stepTa : nextBlock.stepEn) : (ta ? 'இன்றைய ஸ்டெப்ஸ் முடிந்துவிட்டன!' : 'All daily steps completed!');
           box.innerHTML = ta
-            ? '<strong>அடுத்து செய்ய வேண்டியது (What Next?):</strong><br>• <strong>இப்போது:</strong> ' + esc(nextTitle) + '<br>• <strong>30-நாள் இலக்கு:</strong> Days 1–10 NATRAX கீழ் WHAT NEXT &amp; Nidhi AI ரிலீஸ் → Days 11–20 அல்கோ பேப்பர் டிரேட் → Days 21–30 சீட் கேப்பிடல்.<br>• <strong>வரிசை:</strong> முதலில் Short-Term இலக்குகளை முடித்துவிட்டு Mid-Term செல்லவும்.'
-            : '<strong>What Next Action:</strong><br>• <strong>Right Now:</strong> ' + esc(nextTitle) + '<br>• <strong>30-Day Path:</strong> Days 1–10 WHAT NEXT &amp; Nidhi AI launch under NATRAX → Days 11–20 Algo paper trade → Days 21–30 seed capital.<br>• <strong>Order:</strong> Finish Short-Term goals first, then Mid-Term, then Long-Term.';
-        }
-      }
-
-      function renderTermGoals() {
-        var grid = document.getElementById('term-goals-grid');
-        if (!grid) return;
-
-        var configs = [
-          { key: 'short', badge: 'STEP 1 · SHORT-TERM', bCls: 'green', fCls: '' },
-          { key: 'mid', badge: 'STEP 2 · MID-TERM', bCls: 'yellow', fCls: 'yellow' },
-          { key: 'long', badge: 'STEP 3 · LONG-TERM', bCls: 'mono', fCls: 'mono' }
-        ];
-
-        grid.innerHTML = configs.map(function (cfg) {
-          var group = state.termGoals[cfg.key];
-          var pct = Number(group.pct || 0);
-          var itemsHtml = group.items.map(function (it) {
-            return (
-              '<li class="list-row" style="padding:8px 10px;">' +
-                '<label class="check-row" style="flex:1;">' +
-                  '<input type="checkbox" class="big-check" data-action="toggle-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '" ' + (it.done ? 'checked' : '') + ' />' +
-                  '<span style="font-size:12px;font-weight:700;" class="' + (it.done ? 'strike' : '') + '">' + esc(it.text) + '</span>' +
-                '</label>' +
-                '<div class="row-actions">' +
-                  '<button type="button" class="mini-icon-btn" data-action="edit-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '">✎</button>' +
-                  '<button type="button" class="mini-icon-btn del" data-action="del-term-item" data-term="' + cfg.key + '" data-id="' + esc(it.id) + '">✕</button>' +
-                '</div>' +
-              '</li>'
-            );
-          }).join('');
-
-          return (
-            '<div class="sub-box">' +
-              '<div>' +
-                '<div style="display:flex;align-items:center;justify-content:space-between;">' +
-                  '<span class="badge ' + cfg.bCls + '">' + cfg.badge + '</span>' +
-                  '<strong style="font-family:monospace;font-size:12px;">' + pct + '%</strong>' +
-                '</div>' +
-                '<div class="progress-track"><div class="progress-fill ' + cfg.fCls + '" style="width:' + pct + '%"></div></div>' +
-                '<input type="range" min="0" max="100" value="' + pct + '" data-action="slide-term" data-term="' + cfg.key + '" aria-label="' + cfg.badge + ' progress" />' +
-                '<ul class="item-list" style="margin-top:6px;">' + itemsHtml + '</ul>' +
-              '</div>' +
-              '<div class="inline-form" style="margin-top:8px;">' +
-                '<input type="text" id="term-input-' + cfg.key + '" class="input" style="min-width:110px;" placeholder="Add ' + cfg.key + ' goal..." />' +
-                '<button type="button" class="btn sm primary" data-action="add-term-item" data-term="' + cfg.key + '">+</button>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      function renderHorizons() {
-        var tabsEl = document.getElementById('horizon-tabs');
-        var detailEl = document.getElementById('horizon-detail');
-        var keys = Object.keys(state.horizons);
-        if (!keys.length) return;
-        if (!state.horizons[state.activeHorizon]) state.activeHorizon = keys[0];
-
-        if (tabsEl) {
-          tabsEl.innerHTML = keys.map(function (k) {
-            var active = k === state.activeHorizon;
-            return '<button type="button" class="btn sm ' + (active ? 'primary' : '') + '" data-action="select-horizon" data-key="' + esc(k) + '">' + esc(k) + '</button>';
-          }).join('');
-        }
-
-        var cur = state.horizons[state.activeHorizon];
-        if (detailEl && cur) {
-          detailEl.innerHTML =
-            '<div class="list-row">' +
-              '<div style="flex:1;min-width:0;">' +
-                '<span class="badge green">' + esc(state.activeHorizon) + '</span> ' +
-                '<strong style="font-size:13px;margin-left:6px;">' + esc(cur.title) + '</strong>' +
-              '</div>' +
-              '<div class="row-actions">' +
-                '<button type="button" class="mini-icon-btn" data-action="edit-horizon">✎</button>' +
-                (keys.length > 1 ? '<button type="button" class="mini-icon-btn del" data-action="del-horizon">✕</button>' : '') +
-              '</div>' +
-            '</div>';
-        }
-      }
-
-      function renderPrioritiesAndReminders() {
-        var pendingCount = state.priorities.filter(function (p) { return !p.done; }).length;
-        var badge = document.getElementById('prio-pending-badge');
-        if (badge) badge.textContent = pendingCount + (state.lang === 'ta' ? ' பெண்டிங்' : ' Pending');
-
-        var pList = document.getElementById('priority-list');
-        if (pList) {
-          pList.innerHTML = state.priorities.map(function (p) {
-            var bCls = p.level === 'First' ? 'red' : (p.level === 'High' ? 'yellow' : 'green');
-            return (
-              '<li class="list-row">' +
-                '<label class="check-row" style="flex:1;">' +
-                  '<input type="checkbox" class="big-check" data-action="toggle-prio" data-id="' + esc(p.id) + '" ' + (p.done ? 'checked' : '') + ' />' +
-                  '<div>' +
-                    '<span class="badge ' + bCls + '" style="margin-right:6px;">' + esc(p.level) + '</span>' +
-                    '<span style="font-size:12.5px;font-weight:700;" class="' + (p.done ? 'strike' : '') + '">' + esc(p.text) + '</span>' +
-                  '</div>' +
-                '</label>' +
-                '<button type="button" class="mini-icon-btn del" data-action="del-prio" data-id="' + esc(p.id) + '">✕</button>' +
-              '</li>'
-            );
-          }).join('');
-        }
-
-        var rList = document.getElementById('reminder-list');
-        if (rList) {
-          rList.innerHTML = state.reminders.map(function (r) {
-            return (
-              '<li class="list-row">' +
-                '<label class="check-row" style="flex:1;">' +
-                  '<input type="checkbox" class="big-check" data-action="toggle-rem" data-id="' + esc(r.id) + '" ' + (r.done ? 'checked' : '') + ' />' +
-                  '<div>' +
-                    '<span class="badge outline" style="margin-right:6px;">' + esc(r.time) + '</span>' +
-                    '<span style="font-size:12.5px;font-weight:700;" class="' + (r.done ? 'strike' : '') + '">' + esc(r.text) + '</span>' +
-                  '</div>' +
-                '</label>' +
-                '<button type="button" class="mini-icon-btn del" data-action="del-rem" data-id="' + esc(r.id) + '">✕</button>' +
-              '</li>'
-            );
-          }).join('');
-        }
-      }
-
-      function renderFinishedAndHistory() {
-        var finList = document.getElementById('finished-list');
-        var ta = state.lang === 'ta';
-        var doneItems = [];
-
-        state.dailyBlocks.forEach(function (b) {
-          if (b.done) doneItems.push('[Daily Step] ' + (ta ? b.stepTa : b.stepEn));
-        });
-        state.priorities.forEach(function (p) {
-          if (p.done) doneItems.push('[' + p.level + ' Priority] ' + p.text);
-        });
-        state.reminders.forEach(function (r) {
-          if (r.done) doneItems.push('[Reminder ' + r.time + '] ' + r.text);
-        });
-        ['short', 'mid', 'long'].forEach(function (k) {
-          state.termGoals[k].items.forEach(function (it) {
-            if (it.done) doneItems.push('[' + k.toUpperCase() + '] ' + it.text);
-          });
-        });
-
-        if (finList) {
-          finList.innerHTML = doneItems.length
-            ? doneItems.map(function (t) {
-                return '<li class="list-row" style="border-color:var(--green);font-size:12px;font-weight:700;">✓ ' + esc(t) + '</li>';
-              }).join('')
-            : '<li style="font-size:12px;color:var(--ink-muted);">' + (ta ? 'இன்னும் முடிக்கப்பட்டவை இல்லை.' : 'No finished items yet.') + '</li>';
-        }
-
-        var histList = document.getElementById('history-list');
-        if (histList) {
-          histList.innerHTML = state.history.map(function (h) {
-            return '<li class="list-row" style="font-family:monospace;font-size:11.5px;">' + esc(h) + '</li>';
-          }).join('');
+            ? '<strong>அடுத்து என்ன செய்ய வேண்டும் (What Next?):</strong><br>• <strong>இப்போது:</strong> ' + esc(nextTitle) + '<br>• <strong>30-நாள் இலக்கு:</strong> Days 1–10 Nidhi AI லாஞ்ச் (Natrax) → Days 11–20 Algo Bot பேப்பர் டிரேடிங் → Days 21–30 ஆரம்ப சீட் கேப்பிடல்.<br>• <strong>வரிசை:</strong> முதலில் Short-Term → அடுத்து Mid-Term → பின்னர் Long-Term.'
+            : '<strong>What Next Action:</strong><br>• <strong>Right Now:</strong> ' + esc(nextTitle) + '<br>• <strong>30-Day Path:</strong> Days 1–10 Nidhi AI Launch (Natrax) → Days 11–20 Algo Bot Paper Trading → Days 21–30 Seed Capital.<br>• <strong>Sequence:</strong> 1st Short-Term → 2nd Mid-Term → 3rd Long-Term.';
         }
       }
 
@@ -2138,111 +2131,58 @@
         log.scrollTop = log.scrollHeight;
       }
 
-      function applyBottomNav() {
-        document.querySelectorAll('.nav-btn').forEach(function (btn) {
-          var isCur = btn.getAttribute('data-nav') === state.nav;
-          if (isCur) btn.classList.add('active');
-          else btn.classList.remove('active');
-        });
-
-        var bp = document.getElementById('sec-blueprint');
-        var cal = document.getElementById('sec-calendar');
-        var nai = document.getElementById('sec-notes-ai');
-        var gls = document.getElementById('sec-goals');
-        var pri = document.getElementById('sec-priorities');
-        var fin = document.getElementById('sec-finished-history');
-
-        if (state.nav === 'calendar') {
-          bp.classList.add('hidden');
-          cal.classList.remove('hidden');
-          nai.classList.add('hidden');
-          gls.classList.add('hidden');
-          pri.classList.add('hidden');
-          fin.classList.add('hidden');
-        } else if (state.nav === 'finished' || state.nav === 'history') {
-          bp.classList.add('hidden');
-          cal.classList.add('hidden');
-          nai.classList.add('hidden');
-          gls.classList.add('hidden');
-          pri.classList.add('hidden');
-          fin.classList.remove('hidden');
-        } else {
-          bp.classList.remove('hidden');
-          cal.classList.remove('hidden');
-          nai.classList.remove('hidden');
-          gls.classList.remove('hidden');
-          pri.classList.remove('hidden');
-          fin.classList.remove('hidden');
-        }
-      }
-
-      function openTileModal(tile) {
-        var modal = document.getElementById('modal-tile');
-        var titleEl = document.getElementById('modal-tile-title');
-        var bodyEl = document.getElementById('modal-tile-body');
+      function openUniversalEditModal(ctx) {
+        state.editContext = ctx;
         var ta = state.lang === 'ta';
+        var titleEl = document.getElementById('lbl-item-edit-title');
+        var metaWrap = document.getElementById('edit-meta-wrap');
+        var metaLbl = document.getElementById('lbl-edit-meta');
+        var metaInp = document.getElementById('edit-meta-input');
+        var textLbl = document.getElementById('lbl-edit-text');
+        var textInp = document.getElementById('edit-text-input');
 
-        var config = {
-          calendar: {
-            target: 'sec-calendar',
-            title: ta ? 'கேலண்டர் அட்டவணை' : 'Calendar Schedule',
-            items: state.calendarEvents.map(function (c) { return c.date + ' [' + c.type + ']: ' + c.title; })
-          },
-          priorities: {
-            target: 'sec-priorities',
-            title: ta ? 'முன்னுரிமைப் பட்டியல்' : 'Priority Queue',
-            items: state.priorities.map(function (p) { return '[' + p.level + '] ' + p.text + (p.done ? ' ✓' : ''); })
-          },
-          reminders: {
-            target: 'sec-priorities',
-            title: ta ? 'தினசரி ரிமைண்டர்கள்' : 'Daily Reminders',
-            items: state.reminders.map(function (r) { return r.time + ' — ' + r.text; })
-          },
-          goals: {
-            target: 'sec-goals',
-            title: ta ? 'இலக்குகள் & 30-நாள் திட்டம்' : 'Goals & 30-Day Milestones',
-            items: state.milestones30.map(function (m) { return (ta ? m.daysTa : m.daysEn) + ': ' + (ta ? m.titleTa : m.titleEn) + ' (' + m.progress + '%)'; })
-          },
-          ai: {
-            target: 'sec-notes-ai',
-            title: ta ? 'WHAT NEXT AI வழிகாட்டி' : 'WHAT NEXT AI Coach',
-            items: [
-              ta ? '1. NATRAX (தாய் பிராண்ட்) கீழ் WHAT NEXT (Primary) & Nidhi AI மீது மட்டும் 100% கவனம்.' : '1. Lock 100% focus on WHAT NEXT (Primary) & Nidhi AI under NATRAX.',
-              ta ? '2. மற்ற 5 பிராண்டுகள் தற்காலிகமாக ஃப்ரீஸ்.' : '2. Keep the other 5 startup brands temporarily frozen.',
-              ta ? '3. முதலில் Short-Term → அடுத்து Mid-Term → பின்னர் Long-Term.' : '3. Finish Short-Term → Then Mid-Term → Then Long-Term.'
-            ]
-          },
-          notes: {
-            target: 'sec-notes-ai',
-            title: ta ? 'சேமிக்கப்பட்ட நோட்ஸ்' : 'Saved Notes',
-            items: state.notes.map(function (n) { return n.title + ': ' + n.body; })
-          }
-        };
+        titleEl.textContent = ta ? ctx.modalTitleTa : ctx.modalTitleEn;
+        if (ctx.hasMeta) {
+          metaWrap.classList.remove('hidden');
+          metaLbl.textContent = ta ? ctx.metaLabelTa : ctx.metaLabelEn;
+          metaInp.value = ctx.metaValue || '';
+        } else {
+          metaWrap.classList.add('hidden');
+          metaInp.value = '';
+        }
+        textLbl.textContent = ta ? ctx.textLabelTa : ctx.textLabelEn;
+        textInp.value = ctx.textValue || '';
 
-        var picked = config[tile] || config.calendar;
-        state.jumpTarget = picked.target;
-        titleEl.textContent = picked.title;
-        bodyEl.innerHTML = picked.items.map(function (line) {
-          return '<div class="list-row" style="font-size:12px;">' + esc(line) + '</div>';
-        }).join('');
-
-        modal.classList.add('open');
+        document.getElementById('modal-item-edit').classList.add('open');
+        textInp.focus();
       }
 
       function buildOverallSummaryMessage() {
         var pct = calcOverallProgress();
         var doneB = state.dailyBlocks.filter(function (b) { return b.done; }).length;
         return [
-          'WHAT NEXT (BY NATRAX) — OVERALL GROWTH SUMMARY',
-          'Founder: ' + state.profile.name,
-          'Brand Architecture: NATRAX (Mother Brand) → WHAT NEXT (Primary) & Nidhi AI [ACTIVE] | 5 Brands [FROZEN]',
-          'Overall Progress: ' + pct + '% | Today Blocks: ' + doneB + '/' + state.dailyBlocks.length,
+          'WHAT NEXT? by Natrax — OVERALL GROWTH & PERSONAL SUMMARY',
+          'Profile: ' + state.profile.name,
+          'Brand Focus: NATRAX (Mother Brand) → WHAT NEXT & Nidhi AI [ACTIVE] | 5 Brands [FROZEN]',
+          'Overall Growth: ' + pct + '% | Routine Blocks Done: ' + doneB + '/' + state.dailyBlocks.length,
           '',
-          '30-Day Milestones:',
-          state.milestones30.map(function (m) { return '• ' + m.daysEn + ': ' + m.titleEn + ' (' + m.progress + '%)'; }).join('\n'),
+          '30-Day Execution Milestones:',
+          state.milestones30.length
+            ? state.milestones30.map(function (m) { return '• ' + m.daysEn + ': ' + m.titleEn + ' (' + m.progress + '%)'; }).join('\n')
+            : '• (None)',
           '',
-          'Top Priorities:',
-          state.priorities.filter(function (p) { return !p.done; }).map(function (p) { return '• [' + p.level + '] ' + p.text; }).join('\n')
+          'Goals Progress:',
+          '• Short-Term: ' + state.termGoals.short.pct + '% | Mid-Term: ' + state.termGoals.mid.pct + '% | Long-Term: ' + state.termGoals.long.pct + '%',
+          '',
+          'Top Pending Priorities:',
+          state.priorities.filter(function (p) { return !p.done; }).length
+            ? state.priorities.filter(function (p) { return !p.done; }).map(function (p) { return '• [' + p.level + '] ' + p.text; }).join('\n')
+            : '• (None)',
+          '',
+          'Selected Date (' + state.selectedDate + ') Calendar:',
+          state.calendarEvents.filter(function (c) { return c.date === state.selectedDate; }).length
+            ? state.calendarEvents.filter(function (c) { return c.date === state.selectedDate; }).map(function (c) { return '• [' + c.type + '] ' + c.title; }).join('\n')
+            : '• (None)'
         ].join('\n');
       }
 
@@ -2259,18 +2199,32 @@
         } catch (e) {}
       }
 
-      function triggerAutoSummaryIfEnabled(reason) {
-        if (!state.autoWa && !state.autoEmail) return;
-        var summaryText = buildOverallSummaryMessage();
-        copySafe(summaryText);
-        if (state.autoWa && state.profile.wa) {
-          var phone = state.profile.wa.replace(/\D/g, '');
-          if (phone) {
-            try { window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(summaryText), '_blank', 'noopener,noreferrer'); } catch (e) {}
-          }
-        }
-        if (reason) {
-          showToast(state.lang === 'ta' ? 'ஆட்டோ-சம்மரி தயாரானது' : 'Auto-summary updated');
+      function downloadPdfReport() {
+        var pct = calcOverallProgress();
+        var summary = buildOverallSummaryMessage();
+        var w = null;
+        try {
+          w = window.open('', '_blank', 'width=820,height=900');
+        } catch (e) {}
+
+        if (w && w.document) {
+          w.document.open();
+          w.document.write(
+            '<!DOCTYPE html><html><head><title>WHAT NEXT by Natrax - PDF Report</title>' +
+            '<style>body{font-family:sans-serif;padding:28px;color:#111;line-height:1.5;}' +
+            'h1{margin:0 0 4px;font-size:22px;} .sub{color:#16a34a;font-weight:700;font-size:13px;margin-bottom:16px;}' +
+            '.box{border:1.5px solid #222;border-radius:10px;padding:14px;margin-bottom:14px;}' +
+            'pre{white-space:pre-wrap;font-family:inherit;font-size:13px;margin:0;}</style></head><body>' +
+            '<h1>WHAT NEXT?</h1><div class="sub">by Natrax // PERSONAL AI DASHBOARD — Overall Growth: ' + pct + '%</div>' +
+            '<div class="box"><pre>' + esc(summary) + '</pre></div>' +
+            '<div style="font-size:11px;color:#555;margin-top:20px;">Powered by Natrax Technologies</div>' +
+            '<script>window.onload=function(){window.print();};<\/script></body></html>'
+          );
+          w.document.close();
+          showToast(state.lang === 'ta' ? 'PDF அச்சு சாளரம் திறக்கப்பட்டது' : 'PDF Print / Save dialog opened');
+        } else {
+          closeAllModals();
+          setTimeout(function () { window.print(); }, 150);
         }
       }
 
@@ -2284,20 +2238,18 @@
         document.documentElement.classList.toggle('dark', Boolean(state.dark));
         applyTranslations();
         renderProgressAndSummary();
-        renderDailyAndMilestones();
         renderCalendar();
-        renderNotes();
-        renderAI();
+        renderDailyAndMilestones();
+        renderPrioritiesAndReminders();
         renderTermGoals();
         renderHorizons();
-        renderPrioritiesAndReminders();
-        renderFinishedAndHistory();
+        renderNotes();
+        renderAI();
         renderChat();
-        applyBottomNav();
       }
 
       /* ========================================================================
-         UNIFIED TOUCH & CLICK EVENT DELEGATION (RELIABLE ON MOBILE & DESKTOP)
+         UNIFIED TOUCH & CLICK EVENT DELEGATION
          ======================================================================== */
       document.addEventListener('click', function (e) {
         var target = e.target.closest('[data-action]');
@@ -2321,8 +2273,12 @@
         } else if (action === 'toggle-theme') {
           state.dark = !state.dark;
           saveState();
-          document.documentElement.classList.toggle('dark', state.dark);
+          renderAll();
           showToast(state.dark ? 'Dark B&W Mode' : 'Light B&W Mode');
+        } else if (action === 'jump') {
+          var secId = target.getAttribute('data-target');
+          var sec = document.getElementById(secId);
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else if (action === 'open-profile') {
           document.getElementById('prof-name-input').value = state.profile.name || '';
           document.getElementById('prof-mission-input').value = state.profile.mission || '';
@@ -2350,13 +2306,11 @@
           eb.className = 'btn sm ' + (state.autoEmail ? 'green' : '');
           showToast('Email Auto-Summary ' + (state.autoEmail ? 'ON' : 'OFF'));
         } else if (action === 'save-profile') {
-          state.profile.name = document.getElementById('prof-name-input').value.trim() || 'Shiv Prem Mudaliyar';
+          state.profile.name = document.getElementById('prof-name-input').value.trim() || 'Shiv Prem Mudaliyar · Natrax Founder';
           state.profile.mission = document.getElementById('prof-mission-input').value.trim();
           state.profile.wa = document.getElementById('prof-wa-input').value.trim();
           state.profile.email = document.getElementById('prof-email-input').value.trim();
-          logHistory('Saved NATRAX Profile & Account settings');
           saveState();
-          renderFinishedAndHistory();
           closeAllModals();
           showToast(ta ? 'ப்ரொஃபைல் சேமிக்கப்பட்டது' : 'Profile saved');
         } else if (action === 'send-wa') {
@@ -2365,49 +2319,73 @@
           copySafe(msg);
           var url = phone ? ('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg)) : ('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg));
           try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (err) {}
-          showToast(ta ? 'WhatsApp செய்தி தயார் & காப்பி செய்யப்பட்டது' : 'WhatsApp summary ready & copied');
+          showToast(ta ? 'WhatsApp சம்மரி தயார் & காப்பி செய்யப்பட்டது' : 'WhatsApp summary ready & copied');
         } else if (action === 'send-email') {
           var to = (document.getElementById('prof-email-input').value || state.profile.email || '').trim();
           var mailMsg = buildOverallSummaryMessage();
           copySafe(mailMsg);
           try {
-            window.location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent('WHAT NEXT (by NATRAX) Summary') + '&body=' + encodeURIComponent(mailMsg);
+            window.location.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + encodeURIComponent('WHAT NEXT? by Natrax — Summary') + '&body=' + encodeURIComponent(mailMsg);
           } catch (err) {}
           showToast(ta ? 'Email தயார் & காப்பி செய்யப்பட்டது' : 'Email draft ready & copied');
         } else if (action === 'copy-summary') {
           copySafe(buildOverallSummaryMessage());
-          showToast(ta ? 'சுருக்கம் காப்பி செய்யப்பட்டது' : 'Summary copied');
+          showToast(ta ? 'ஒட்டுமொத்த சம்மரி காப்பி செய்யப்பட்டது' : 'Summary copied to clipboard');
         } else if (action === 'export-json') {
           try {
             var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             var a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'natrax-what-next-backup.json';
+            a.download = 'what-next-natrax-backup.json';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             showToast(ta ? 'JSON பேக்கப் பதிவிறக்கப்பட்டது' : 'JSON backup downloaded');
           } catch (err) {
             copySafe(JSON.stringify(state));
-            showToast(ta ? 'JSON கிளிப்போர்டில் காப்பி செய்யப்பட்டது' : 'JSON copied to clipboard');
+            showToast(ta ? 'JSON காப்பி செய்யப்பட்டது' : 'JSON copied to clipboard');
           }
         } else if (action === 'trigger-import-json') {
           var fInp = document.getElementById('json-import-file');
           if (fInp) fInp.click();
-        } else if (action === 'open-tile') {
-          openTileModal(target.getAttribute('data-tile'));
-        } else if (action === 'jump-section') {
+        } else if (action === 'download-pdf') {
+          downloadPdfReport();
+        } else if (action === 'confirm-reset-all') {
           closeAllModals();
-          var sec = document.getElementById(state.jumpTarget);
-          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (action === 'close-modals') {
-          closeAllModals();
-        } else if (action === 'reset-daily') {
-          state.dailyBlocks.forEach(function (b) { b.done = false; });
-          logHistory('Reset daily 4-step blocks');
+          document.getElementById('modal-reset-confirm').classList.add('open');
+        } else if (action === 'execute-reset-all') {
+          var keepLang = state.lang;
+          var keepDark = state.dark;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+          state = clone(DEFAULT_STATE);
+          state.lang = keepLang;
+          state.dark = keepDark;
           saveState();
           renderAll();
-          showToast(ta ? 'இன்றைய 4 ஸ்டெப்ஸ் ரீசெட் செய்யப்பட்டது' : 'Daily blocks reset');
+          closeAllModals();
+          showToast(ta ? 'ஆரம்ப Natrax திட்டத்திற்கு மாற்றப்பட்டது' : 'Restored default Natrax plan');
+        } else if (action === 'confirm-delete-empty') {
+          closeAllModals();
+          document.getElementById('modal-delete-empty').classList.add('open');
+        } else if (action === 'execute-delete-empty') {
+          state.dailyBlocks = [];
+          state.milestones30 = [];
+          state.calendarEvents = [];
+          state.priorities = [];
+          state.reminders = [];
+          state.termGoals = {
+            short: { pct: 0, items: [] },
+            mid: { pct: 0, items: [] },
+            long: { pct: 0, items: [] }
+          };
+          state.horizons = [];
+          state.notes = [];
+          saveState();
+          renderAll();
+          closeAllModals();
+          showToast(ta ? 'அனைத்து டேட்டாவும் நீக்கப்பட்டது (0%)! இப்போது புதிதாக உள்ளிடலாம்.' : 'All data deleted (0%)! Enter new data one by one.');
+        } else if (action === 'close-modals') {
+          closeAllModals();
         } else if (action === 'cal-prev') {
           state.calMonth -= 1;
           if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
@@ -2422,35 +2400,271 @@
           state.selectedDate = target.getAttribute('data-date');
           saveState();
           renderCalendar();
+          renderProgressAndSummary();
         } else if (action === 'add-cal-event') {
           var type = document.getElementById('cal-new-type').value;
           var titleInp = document.getElementById('cal-new-title');
           var title = titleInp.value.trim();
-          if (!title) { showToast(ta ? 'தலைப்பை உள்ளிடவும்' : 'Enter event title'); return; }
-          state.calendarEvents.push({ id: 'c_' + Date.now(), date: state.selectedDate, type: type, title: title });
+          if (!title) { showToast(ta ? 'தலைப்பை உள்ளிடவும்' : 'Enter entry title'); return; }
+          state.calendarEvents.push({ id: 'c_' + Date.now(), date: state.selectedDate, type: type, title: title, done: false });
           titleInp.value = '';
-          logHistory('Added calendar ' + type + ' on ' + state.selectedDate);
           saveState();
           renderCalendar();
-          renderFinishedAndHistory();
-          showToast(ta ? 'கேலண்டரில் சேர்க்கப்பட்டது' : 'Added to calendar');
+          renderProgressAndSummary();
+          showToast(ta ? 'கேலண்டரில் சேர்க்கப்பட்டது' : 'Entry added');
+        } else if (action === 'edit-cal') {
+          var ecid = target.getAttribute('data-id');
+          var cev = state.calendarEvents.find(function (c) { return c.id === ecid; });
+          if (cev) {
+            openUniversalEditModal({
+              type: 'cal',
+              id: ecid,
+              modalTitleTa: 'கேலண்டர் என்ட்ரியைத் திருத்து',
+              modalTitleEn: 'Edit Calendar Entry',
+              hasMeta: true,
+              metaLabelTa: 'வகை (Plan / Meeting / Event / Spiritual Travel)',
+              metaLabelEn: 'Type (Plan / Meeting / Event / Spiritual Travel)',
+              metaValue: cev.type,
+              textLabelTa: 'தலைப்பு',
+              textLabelEn: 'Entry Title',
+              textValue: cev.title
+            });
+          }
         } else if (action === 'del-cal') {
           var cid = target.getAttribute('data-id');
           state.calendarEvents = state.calendarEvents.filter(function (c) { return c.id !== cid; });
           saveState();
           renderCalendar();
+          renderProgressAndSummary();
+          showToast(ta ? 'நீக்கப்பட்டது' : 'Deleted');
+        } else if (action === 'add-daily-block') {
+          openUniversalEditModal({
+            type: 'daily-add',
+            modalTitleTa: 'புதிய தினசரி ஸ்டெப் சேர்',
+            modalTitleEn: 'Add Daily Step',
+            hasMeta: true,
+            metaLabelTa: 'ஸ்டெப் தலைப்பு & நேரம்',
+            metaLabelEn: 'Step Title & Time',
+            metaValue: '',
+            textLabelTa: 'இலக்கு & விதிமுறை',
+            textLabelEn: 'Goal & Rule Description',
+            textValue: ''
+          });
+        } else if (action === 'edit-daily-block') {
+          var dbid = target.getAttribute('data-id');
+          var dblk = state.dailyBlocks.find(function (b) { return b.id === dbid; });
+          if (dblk) {
+            openUniversalEditModal({
+              type: 'daily-edit',
+              id: dbid,
+              modalTitleTa: 'தினசரி ஸ்டெப்பைத் திருத்து',
+              modalTitleEn: 'Edit Daily Step',
+              hasMeta: true,
+              metaLabelTa: 'ஸ்டெப் தலைப்பு & நேரம்',
+              metaLabelEn: 'Step Title & Time',
+              metaValue: ta ? dblk.stepTa : dblk.stepEn,
+              textLabelTa: 'இலக்கு & விதிமுறை',
+              textLabelEn: 'Goal & Rule Description',
+              textValue: ta ? dblk.goalTa : dblk.goalEn
+            });
+          }
+        } else if (action === 'del-daily-block') {
+          var ddbid = target.getAttribute('data-id');
+          state.dailyBlocks = state.dailyBlocks.filter(function (b) { return b.id !== ddbid; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'ஸ்டெப் நீக்கப்பட்டது' : 'Step deleted');
+        } else if (action === 'reset-daily') {
+          state.dailyBlocks.forEach(function (b) { b.done = false; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'இன்றைய ஸ்டெப்ஸ் ரீசெட் செய்யப்பட்டது' : 'Daily steps reset');
+        } else if (action === 'add-m30') {
+          openUniversalEditModal({
+            type: 'm30-add',
+            modalTitleTa: 'புதிய 30-நாள் கட்டம் சேர்',
+            modalTitleEn: 'Add 30-Day Phase',
+            hasMeta: true,
+            metaLabelTa: 'நாட்கள் (உதா: Days 1–10)',
+            metaLabelEn: 'Days Label (e.g. Days 1–10)',
+            metaValue: '',
+            textLabelTa: 'மைல்கல் விவரம்',
+            textLabelEn: 'Milestone Description',
+            textValue: ''
+          });
+        } else if (action === 'edit-m30') {
+          var emid = target.getAttribute('data-id');
+          var emObj = state.milestones30.find(function (m) { return m.id === emid; });
+          if (emObj) {
+            openUniversalEditModal({
+              type: 'm30-edit',
+              id: emid,
+              modalTitleTa: '30-நாள் மைல்கல்லைத் திருத்து',
+              modalTitleEn: 'Edit 30-Day Milestone',
+              hasMeta: true,
+              metaLabelTa: 'நாட்கள் (Days)',
+              metaLabelEn: 'Days Label',
+              metaValue: ta ? emObj.daysTa : emObj.daysEn,
+              textLabelTa: 'மைல்கல் விவரம்',
+              textLabelEn: 'Milestone Description',
+              textValue: ta ? emObj.titleTa : emObj.titleEn
+            });
+          }
+        } else if (action === 'del-m30') {
+          var dmid = target.getAttribute('data-id');
+          state.milestones30 = state.milestones30.filter(function (m) { return m.id !== dmid; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'கட்டம் நீக்கப்பட்டது' : 'Phase deleted');
+        } else if (action === 'add-priority') {
+          var lvl = document.getElementById('prio-new-level').value;
+          var pInp = document.getElementById('prio-new-title');
+          var pTxt = pInp.value.trim();
+          if (!pTxt) { showToast(ta ? 'முன்னுரிமையை உள்ளிடவும்' : 'Enter priority'); return; }
+          state.priorities.unshift({ id: 'p_' + Date.now(), level: lvl, text: pTxt, done: false });
+          pInp.value = '';
+          saveState();
+          renderAll();
+          showToast(ta ? 'முன்னுரிமை சேர்க்கப்பட்டது' : 'Priority added');
+        } else if (action === 'edit-prio') {
+          var epid = target.getAttribute('data-id');
+          var epr = state.priorities.find(function (p) { return p.id === epid; });
+          if (epr) {
+            openUniversalEditModal({
+              type: 'prio',
+              id: epid,
+              modalTitleTa: 'முன்னுரிமையைத் திருத்து',
+              modalTitleEn: 'Edit Priority',
+              hasMeta: true,
+              metaLabelTa: 'நிலை (First / High / Low)',
+              metaLabelEn: 'Level (First / High / Low)',
+              metaValue: epr.level,
+              textLabelTa: 'முன்னுரிமை வேலை',
+              textLabelEn: 'Priority Text',
+              textValue: epr.text
+            });
+          }
+        } else if (action === 'del-prio') {
+          var dpid = target.getAttribute('data-id');
+          state.priorities = state.priorities.filter(function (p) { return p.id !== dpid; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'நீக்கப்பட்டது' : 'Deleted');
+        } else if (action === 'add-reminder') {
+          var rTime = document.getElementById('rem-new-time').value.trim() || '08:00 AM';
+          var rInp = document.getElementById('rem-new-title');
+          var rTxt = rInp.value.trim();
+          if (!rTxt) { showToast(ta ? 'ரிமைண்டரை உள்ளிடவும்' : 'Enter reminder'); return; }
+          state.reminders.push({ id: 'r_' + Date.now(), time: rTime, text: rTxt, done: false });
+          rInp.value = '';
+          saveState();
+          renderAll();
+          showToast(ta ? 'ரிமைண்டர் சேர்க்கப்பட்டது' : 'Reminder added');
+        } else if (action === 'edit-rem') {
+          var erid = target.getAttribute('data-id');
+          var erm = state.reminders.find(function (r) { return r.id === erid; });
+          if (erm) {
+            openUniversalEditModal({
+              type: 'rem',
+              id: erid,
+              modalTitleTa: 'ரிமைண்டரைத் திருத்து',
+              modalTitleEn: 'Edit Reminder',
+              hasMeta: true,
+              metaLabelTa: 'நேரம்',
+              metaLabelEn: 'Time',
+              metaValue: erm.time,
+              textLabelTa: 'ரிமைண்டர் விவரம்',
+              textLabelEn: 'Reminder Text',
+              textValue: erm.text
+            });
+          }
+        } else if (action === 'del-rem') {
+          var drid = target.getAttribute('data-id');
+          state.reminders = state.reminders.filter(function (r) { return r.id !== drid; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'நீக்கப்பட்டது' : 'Deleted');
+        } else if (action === 'add-term-item') {
+          var tk = target.getAttribute('data-term');
+          var inp = document.getElementById('term-input-' + tk);
+          var txt = inp ? inp.value.trim() : '';
+          if (!txt) { showToast(ta ? 'இலக்கை உள்ளிடவும்' : 'Enter a goal'); return; }
+          state.termGoals[tk].items.push({ id: 'tg_' + Date.now(), text: txt, done: false });
+          inp.value = '';
+          saveState();
+          renderAll();
+          showToast(ta ? 'இலக்கு சேர்க்கப்பட்டது' : 'Goal added');
+        } else if (action === 'edit-term-item') {
+          var etk = target.getAttribute('data-term');
+          var eid = target.getAttribute('data-id');
+          var item = state.termGoals[etk].items.find(function (x) { return x.id === eid; });
+          if (item) {
+            openUniversalEditModal({
+              type: 'term',
+              term: etk,
+              id: eid,
+              modalTitleTa: etk.toUpperCase() + '-Term இலக்கைத் திருத்து',
+              modalTitleEn: 'Edit ' + etk.toUpperCase() + '-Term Goal',
+              hasMeta: false,
+              textLabelTa: 'இலக்கு விவரம்',
+              textLabelEn: 'Goal Description',
+              textValue: item.text
+            });
+          }
+        } else if (action === 'del-term-item') {
+          var dtk = target.getAttribute('data-term');
+          var did = target.getAttribute('data-id');
+          state.termGoals[dtk].items = state.termGoals[dtk].items.filter(function (x) { return x.id !== did; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'இலக்கு நீக்கப்பட்டது' : 'Goal deleted');
+        } else if (action === 'add-horizon') {
+          openUniversalEditModal({
+            type: 'horizon-add',
+            modalTitleTa: 'புதிய ஹரிசான் சேர்',
+            modalTitleEn: 'Add Target Horizon',
+            hasMeta: true,
+            metaLabelTa: 'கால அளவு (உதா: 1 Month, 2 Years)',
+            metaLabelEn: 'Timeframe (e.g. 1 Month, 2 Years)',
+            metaValue: '',
+            textLabelTa: 'இலக்கு தலைப்பு',
+            textLabelEn: 'Horizon Goal Title',
+            textValue: ''
+          });
+        } else if (action === 'edit-horizon') {
+          var ehid = target.getAttribute('data-id');
+          var hObj = state.horizons.find(function (h) { return h.id === ehid; });
+          if (hObj) {
+            openUniversalEditModal({
+              type: 'horizon-edit',
+              id: ehid,
+              modalTitleTa: 'ஹரிசான் இலக்கைத் திருத்து',
+              modalTitleEn: 'Edit Target Horizon',
+              hasMeta: true,
+              metaLabelTa: 'கால அளவு',
+              metaLabelEn: 'Timeframe Label',
+              metaValue: hObj.label,
+              textLabelTa: 'இலக்கு தலைப்பு',
+              textLabelEn: 'Horizon Goal Title',
+              textValue: hObj.title
+            });
+          }
+        } else if (action === 'del-horizon') {
+          var dhid = target.getAttribute('data-id');
+          state.horizons = state.horizons.filter(function (h) { return h.id !== dhid; });
+          saveState();
+          renderAll();
+          showToast(ta ? 'ஹரிசான் நீக்கப்பட்டது' : 'Horizon deleted');
         } else if (action === 'save-note') {
           var nt = document.getElementById('note-title-input');
           var nb = document.getElementById('note-body-input');
-          if (!nt.value.trim() || !nb.value.trim()) { showToast(ta ? 'நோட் விவரங்களை உள்ளிடவும்' : 'Enter note title and text'); return; }
+          if (!nt.value.trim() || !nb.value.trim()) { showToast(ta ? 'நோட் தலைப்பு மற்றும் விவரத்தை உள்ளிடவும்' : 'Enter note title and text'); return; }
           state.notes.unshift({ id: 'n_' + Date.now(), title: nt.value.trim(), body: nb.value.trim() });
           nt.value = '';
           nb.value = '';
-          logHistory('Saved new NATRAX quick note');
           saveState();
           renderNotes();
-          renderFinishedAndHistory();
-          showToast(ta ? 'நோட் சேமிக்கப்பட்டது' : 'Note saved');
+          showToast(ta ? 'நோட் சேமிக்கப்பட்டது' : 'Note added');
         } else if (action === 'clear-note-form') {
           document.getElementById('note-title-input').value = '';
           document.getElementById('note-body-input').value = '';
@@ -2458,136 +2672,129 @@
           var nid = target.getAttribute('data-id');
           var note = state.notes.find(function (n) { return n.id === nid; });
           if (note) {
-            document.getElementById('note-title-input').value = note.title;
-            document.getElementById('note-body-input').value = note.body;
-            state.notes = state.notes.filter(function (n) { return n.id !== nid; });
-            saveState();
-            renderNotes();
+            openUniversalEditModal({
+              type: 'note',
+              id: nid,
+              modalTitleTa: 'நோட்டைத் திருத்து',
+              modalTitleEn: 'Edit Note',
+              hasMeta: true,
+              metaLabelTa: 'நோட் தலைப்பு',
+              metaLabelEn: 'Note Title',
+              metaValue: note.title,
+              textLabelTa: 'நோட் விவரம்',
+              textLabelEn: 'Note Body',
+              textValue: note.body
+            });
           }
         } else if (action === 'del-note') {
           var delNid = target.getAttribute('data-id');
           state.notes = state.notes.filter(function (n) { return n.id !== delNid; });
           saveState();
           renderNotes();
+          showToast(ta ? 'நோட் நீக்கப்பட்டது' : 'Note deleted');
+        } else if (action === 'save-item-edit') {
+          var ctx = state.editContext;
+          if (!ctx) return;
+          var newMeta = document.getElementById('edit-meta-input').value.trim();
+          var newText = document.getElementById('edit-text-input').value.trim();
+          if (!newText) {
+            showToast(ta ? 'விவரத்தை உள்ளிடவும்' : 'Please enter text');
+            return;
+          }
+
+          if (ctx.type === 'daily-add') {
+            var stepLbl = newMeta || (ta ? 'புதிய ஸ்டெப்' : 'New Daily Step');
+            state.dailyBlocks.push({
+              id: 'db_' + Date.now(),
+              stepTa: stepLbl,
+              stepEn: stepLbl,
+              tag: 'ROUTINE',
+              color: 'green',
+              goalTa: newText,
+              goalEn: newText,
+              done: false
+            });
+          } else if (ctx.type === 'daily-edit') {
+            var dItem = state.dailyBlocks.find(function (b) { return b.id === ctx.id; });
+            if (dItem) {
+              if (newMeta) {
+                dItem.stepTa = newMeta;
+                dItem.stepEn = newMeta;
+              }
+              dItem.goalTa = newText;
+              dItem.goalEn = newText;
+            }
+          } else if (ctx.type === 'm30-add') {
+            var phaseLbl = newMeta || (ta ? 'புதிய கட்டம்' : 'New Phase');
+            state.milestones30.push({
+              id: 'm_' + Date.now(),
+              daysTa: phaseLbl,
+              daysEn: phaseLbl,
+              titleTa: newText,
+              titleEn: newText,
+              progress: 0
+            });
+          } else if (ctx.type === 'm30-edit') {
+            var mItem = state.milestones30.find(function (m) { return m.id === ctx.id; });
+            if (mItem) {
+              if (newMeta) {
+                mItem.daysTa = newMeta;
+                mItem.daysEn = newMeta;
+              }
+              mItem.titleTa = newText;
+              mItem.titleEn = newText;
+            }
+          } else if (ctx.type === 'term') {
+            var tItem = state.termGoals[ctx.term].items.find(function (x) { return x.id === ctx.id; });
+            if (tItem) tItem.text = newText;
+          } else if (ctx.type === 'horizon-add') {
+            state.horizons.push({
+              id: 'h_' + Date.now(),
+              label: newMeta || 'Target',
+              title: newText,
+              progress: 0
+            });
+          } else if (ctx.type === 'horizon-edit') {
+            var hItem = state.horizons.find(function (h) { return h.id === ctx.id; });
+            if (hItem) {
+              if (newMeta) hItem.label = newMeta;
+              hItem.title = newText;
+            }
+          } else if (ctx.type === 'prio') {
+            var pItem = state.priorities.find(function (p) { return p.id === ctx.id; });
+            if (pItem) {
+              if (newMeta) pItem.level = newMeta;
+              pItem.text = newText;
+            }
+          } else if (ctx.type === 'rem') {
+            var rItem = state.reminders.find(function (r) { return r.id === ctx.id; });
+            if (rItem) {
+              if (newMeta) rItem.time = newMeta;
+              rItem.text = newText;
+            }
+          } else if (ctx.type === 'cal') {
+            var cItem = state.calendarEvents.find(function (c) { return c.id === ctx.id; });
+            if (cItem) {
+              if (newMeta) cItem.type = newMeta;
+              cItem.title = newText;
+            }
+          } else if (ctx.type === 'note') {
+            var nItem = state.notes.find(function (n) { return n.id === ctx.id; });
+            if (nItem) {
+              if (newMeta) nItem.title = newMeta;
+              nItem.body = newText;
+            }
+          }
+
+          state.editContext = null;
+          saveState();
+          renderAll();
+          closeAllModals();
+          showToast(ta ? 'மாற்றங்கள் சேமிக்கப்பட்டன' : 'Changes saved');
         } else if (action === 'ai-mode') {
           state.aiMode = target.getAttribute('data-mode');
           saveState();
           renderAI();
-        } else if (action === 'add-term-item') {
-          var tk = target.getAttribute('data-term');
-          var inp = document.getElementById('term-input-' + tk);
-          var txt = inp ? inp.value.trim() : '';
-          if (!txt) return;
-          state.termGoals[tk].items.push({ id: 'tg_' + Date.now(), text: txt, done: false });
-          inp.value = '';
-          logHistory('Added ' + tk + '-term goal: ' + txt);
-          saveState();
-          renderTermGoals();
-          renderFinishedAndHistory();
-        } else if (action === 'edit-term-item') {
-          var etk = target.getAttribute('data-term');
-          var eid = target.getAttribute('data-id');
-          var item = state.termGoals[etk].items.find(function (x) { return x.id === eid; });
-          var editInp = document.getElementById('term-input-' + etk);
-          if (item && editInp) {
-            editInp.value = item.text;
-            state.termGoals[etk].items = state.termGoals[etk].items.filter(function (x) { return x.id !== eid; });
-            saveState();
-            renderTermGoals();
-            editInp.focus();
-          }
-        } else if (action === 'del-term-item') {
-          var dtk = target.getAttribute('data-term');
-          var did = target.getAttribute('data-id');
-          state.termGoals[dtk].items = state.termGoals[dtk].items.filter(function (x) { return x.id !== did; });
-          saveState();
-          renderTermGoals();
-        } else if (action === 'select-horizon') {
-          state.activeHorizon = target.getAttribute('data-key');
-          saveState();
-          renderHorizons();
-        } else if (action === 'add-horizon') {
-          state.horizonModalMode = 'add';
-          document.getElementById('lbl-hor-modal-title').textContent = ta ? 'புதிய ஹரிசான் இலக்கு சேர்' : 'Add Target Horizon';
-          var codeInp = document.getElementById('hor-code-input');
-          var titleInpH = document.getElementById('hor-title-input');
-          codeInp.disabled = false;
-          codeInp.value = '';
-          titleInpH.value = '';
-          document.getElementById('modal-horizon').classList.add('open');
-          codeInp.focus();
-        } else if (action === 'edit-horizon') {
-          var curH = state.horizons[state.activeHorizon];
-          if (curH) {
-            state.horizonModalMode = 'edit';
-            document.getElementById('lbl-hor-modal-title').textContent = ta ? 'ஹரிசான் இலக்கைத் திருத்து' : 'Edit Target Horizon';
-            var eCodeInp = document.getElementById('hor-code-input');
-            var eTitleInp = document.getElementById('hor-title-input');
-            eCodeInp.value = state.activeHorizon;
-            eCodeInp.disabled = true;
-            eTitleInp.value = curH.title;
-            document.getElementById('modal-horizon').classList.add('open');
-            eTitleInp.focus();
-          }
-        } else if (action === 'save-horizon') {
-          var hCodeRaw = document.getElementById('hor-code-input').value.trim().toUpperCase();
-          var hTitleRaw = document.getElementById('hor-title-input').value.trim();
-          if (!hCodeRaw || !hTitleRaw) {
-            showToast(ta ? 'கால குறியீடு மற்றும் இலக்கை உள்ளிடவும்' : 'Enter horizon code and goal title');
-            return;
-          }
-          if (state.horizonModalMode === 'edit') {
-            state.horizons[state.activeHorizon].title = hTitleRaw;
-            logHistory('Updated horizon ' + state.activeHorizon);
-          } else {
-            state.horizons[hCodeRaw] = { title: hTitleRaw, progress: 0 };
-            state.activeHorizon = hCodeRaw;
-            logHistory('Added horizon ' + hCodeRaw);
-          }
-          saveState();
-          renderHorizons();
-          renderFinishedAndHistory();
-          closeAllModals();
-          showToast(ta ? 'ஹரிசான் சேமிக்கப்பட்டது' : 'Horizon saved');
-        } else if (action === 'del-horizon') {
-          var removedH = state.activeHorizon;
-          delete state.horizons[state.activeHorizon];
-          state.activeHorizon = Object.keys(state.horizons)[0] || '1M';
-          logHistory('Deleted horizon ' + removedH);
-          saveState();
-          renderHorizons();
-          renderFinishedAndHistory();
-          showToast(ta ? 'ஹரிசான் நீக்கப்பட்டது' : 'Horizon removed');
-        } else if (action === 'add-priority') {
-          var lvl = document.getElementById('prio-new-level').value;
-          var pInp = document.getElementById('prio-new-title');
-          var pTxt = pInp.value.trim();
-          if (!pTxt) return;
-          state.priorities.unshift({ id: 'p_' + Date.now(), level: lvl, text: pTxt, done: false });
-          pInp.value = '';
-          logHistory('Added ' + lvl + ' priority: ' + pTxt);
-          saveState();
-          renderAll();
-        } else if (action === 'del-prio') {
-          var pid = target.getAttribute('data-id');
-          state.priorities = state.priorities.filter(function (p) { return p.id !== pid; });
-          saveState();
-          renderAll();
-        } else if (action === 'add-reminder') {
-          var rTime = document.getElementById('rem-new-time');
-          var rInp = document.getElementById('rem-new-title');
-          if (!rInp.value.trim()) return;
-          state.reminders.unshift({ id: 'r_' + Date.now(), time: rTime.value.trim() || '08:00 AM', text: rInp.value.trim(), done: false });
-          rTime.value = '';
-          rInp.value = '';
-          logHistory('Added reminder');
-          saveState();
-          renderAll();
-        } else if (action === 'del-rem') {
-          var rid = target.getAttribute('data-id');
-          state.reminders = state.reminders.filter(function (r) { return r.id !== rid; });
-          saveState();
-          renderAll();
         } else if (action === 'open-chat') {
           document.getElementById('modal-chat').classList.add('open');
           renderChat();
@@ -2596,21 +2803,21 @@
           if (qType === '30day') {
             state.chat.push({
               sender: 'bot',
-              textTa: '30-நாள் திட்டம் (NATRAX): Days 1–10 WHAT NEXT & Nidhi AI பீட்டா & லாஞ்ச் → Days 11–20 Algo Bot பேப்பர் டிரேடிங் → Days 21–30 சீட் கேப்பிடல் உருவாக்கம்.',
-              textEn: '30-Day Plan (NATRAX): Days 1–10 WHAT NEXT & Nidhi AI Beta & Launch → Days 11–20 Algo Bot Paper Trading → Days 21–30 Initial Seed Capital.'
+              textTa: '30-நாள் ரோட்மேப்: Days 1–10 Nidhi AI பீட்டா டெஸ்ட் & லாஞ்ச் (Natrax கீழ்) → Days 11–20 Algo Bot லைவ் பேப்பர் டிரேடிங் → Days 21–30 ஆரம்ப சீட் கேப்பிடல்.',
+              textEn: '30-Day Roadmap: Days 1–10 Nidhi AI beta test & launch (under Natrax) → Days 11–20 Algo Bot live paper trading → Days 21–30 initial seed capital.'
             });
           } else if (qType === 'brands') {
             state.chat.push({
               sender: 'bot',
-              textTa: 'NATRAX பிராண்ட் லாக்: NATRAX (தாய் பிராண்ட்) கீழ் WHAT NEXT (Primary) & Nidhi AI மட்டுமே ஆக்டிவ். மற்ற 5 பிராண்டுகள் ஞாயிறு ஆய்வு வரை ஃப்ரீஸ்.',
-              textEn: 'NATRAX Brand Lock: Under NATRAX (Mother Brand), only WHAT NEXT (Primary) & Nidhi AI are active. Other 5 brands stay frozen until Sunday review.'
+              textTa: 'NATRAX பிராண்ட் லாக்: NATRAX (தாய் பிராண்ட்) கீழ் WHAT NEXT & Nidhi AI மட்டுமே ஆக்டிவ். மற்ற 5 ஸ்டார்ட்அப் பிராண்டுகள் தற்காலிகமாக ஃப்ரீஸ்.',
+              textEn: 'NATRAX Brand Lock: Under NATRAX (Mother Brand), only WHAT NEXT & Nidhi AI are active. 5 other startup brands are temporarily frozen.'
             });
           } else {
             var nb2 = state.dailyBlocks.find(function (b) { return !b.done; });
             state.chat.push({
               sender: 'bot',
-              textTa: nb2 ? ('அடுத்த ஸ்டெப்: ' + nb2.stepTa) : 'இன்றைய 4 ஸ்டெப்ஸ்களும் முடிந்துவிட்டன!',
-              textEn: nb2 ? ('Next Step: ' + nb2.stepEn) : 'All 4 daily blocks completed!'
+              textTa: nb2 ? ('அடுத்த ஸ்டெப்: ' + nb2.stepTa + ' — ' + nb2.goalTa) : 'அனைத்து தினசரி ஸ்டெப்ஸ்களும் முடிந்துவிட்டன!',
+              textEn: nb2 ? ('Next Step: ' + nb2.stepEn + ' — ' + nb2.goalEn) : 'All daily steps completed!'
             });
           }
           saveState();
@@ -2623,21 +2830,16 @@
           var nextB = state.dailyBlocks.find(function (b) { return !b.done; });
           state.chat.push({
             sender: 'bot',
-            textTa: nextB ? ('NATRAX (WHAT NEXT & Nidhi AI) கவனம்: அடுத்து "' + nextB.stepTa + '" முடியுங்கள். மற்ற 5 பிராண்டுகள் ஃப்ரீஸ்.') : 'சூப்பர்! இன்றைய 4 ஸ்டெப்ஸும் முடிந்தது; 30-நாள் மைல்கல்லை அப்டேட் செய்யுங்கள்.',
-            textEn: nextB ? ('NATRAX (WHAT NEXT & Nidhi AI) Focus: Complete "' + nextB.stepEn + '" next. Keep 5 other brands frozen.') : 'Awesome! All 4 daily blocks done; update your 30-day milestone progress.'
+            textTa: nextB ? ('NATRAX கவனம்: அடுத்து "' + nextB.stepTa + '" முடியுங்கள். மற்ற 5 பிராண்டுகள் ஃப்ரீஸ்.') : 'சூப்பர்! இன்றைய ஸ்டெப்ஸ் முடிந்தது; 30-நாள் மைல்கல் முன்னேற்றத்தை அப்டேட் செய்யுங்கள்.',
+            textEn: nextB ? ('NATRAX Focus: Complete "' + nextB.stepEn + '" next. Keep 5 other brands frozen.') : 'Great job! Daily steps done; update your 30-day milestone progress.'
           });
           cInp.value = '';
           saveState();
           renderChat();
-        } else if (action === 'nav') {
-          state.nav = target.getAttribute('data-nav') || 'home';
-          saveState();
-          applyBottomNav();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
-      /* Handle Checkboxes, JSON Import & Range Sliders via Delegated Change / Input */
+      /* Delegated Checkboxes & JSON File Import */
       document.addEventListener('change', function (e) {
         var target = e.target;
 
@@ -2647,11 +2849,10 @@
             try {
               var imported = JSON.parse(ev.target.result);
               state = Object.assign(clone(DEFAULT_STATE), imported);
-              logHistory('Imported JSON backup');
               saveState();
               renderAll();
               closeAllModals();
-              showToast(state.lang === 'ta' ? 'JSON பேக்கப் வெற்றிகரமாக உள்ளிடப்பட்டது' : 'JSON backup imported');
+              showToast(state.lang === 'ta' ? 'JSON பேக்கப் உள்ளிடப்பட்டது' : 'JSON backup restored');
             } catch (err) {
               showToast(state.lang === 'ta' ? 'தவறான JSON கோப்பு' : 'Invalid JSON file');
             }
@@ -2664,15 +2865,37 @@
         var action = target.getAttribute('data-action');
         if (!action) return;
 
-        if (action === 'toggle-block') {
+        if (action === 'toggle-cal') {
+          var cid = target.getAttribute('data-id');
+          var cev = state.calendarEvents.find(function (c) { return c.id === cid; });
+          if (cev) {
+            cev.done = target.checked;
+            saveState();
+            renderCalendar();
+          }
+        } else if (action === 'toggle-block') {
           var bid = target.getAttribute('data-id');
           var blk = state.dailyBlocks.find(function (b) { return b.id === bid; });
           if (blk) {
             blk.done = target.checked;
-            logHistory((blk.done ? 'Completed ' : 'Reopened ') + blk.stepEn);
             saveState();
             renderAll();
-            if (blk.done) triggerAutoSummaryIfEnabled(true);
+          }
+        } else if (action === 'toggle-prio') {
+          var pid = target.getAttribute('data-id');
+          var pr = state.priorities.find(function (p) { return p.id === pid; });
+          if (pr) {
+            pr.done = target.checked;
+            saveState();
+            renderAll();
+          }
+        } else if (action === 'toggle-rem') {
+          var rid = target.getAttribute('data-id');
+          var rm = state.reminders.find(function (r) { return r.id === rid; });
+          if (rm) {
+            rm.done = target.checked;
+            saveState();
+            renderAll();
           }
         } else if (action === 'toggle-term-item') {
           var tk = target.getAttribute('data-term');
@@ -2682,31 +2905,13 @@
             it.done = target.checked;
             var doneC = state.termGoals[tk].items.filter(function (x) { return x.done; }).length;
             state.termGoals[tk].pct = state.termGoals[tk].items.length ? Math.round((doneC / state.termGoals[tk].items.length) * 100) : 0;
-            logHistory((it.done ? 'Finished ' : 'Reopened ') + tk + '-term goal');
-            saveState();
-            renderAll();
-          }
-        } else if (action === 'toggle-prio') {
-          var pid = target.getAttribute('data-id');
-          var pr = state.priorities.find(function (p) { return p.id === pid; });
-          if (pr) {
-            pr.done = target.checked;
-            logHistory((pr.done ? 'Completed priority: ' : 'Reopened priority: ') + pr.text);
-            saveState();
-            renderAll();
-          }
-        } else if (action === 'toggle-rem') {
-          var rid = target.getAttribute('data-id');
-          var rm = state.reminders.find(function (r) { return r.id === rid; });
-          if (rm) {
-            rm.done = target.checked;
-            logHistory((rm.done ? 'Completed reminder: ' : 'Reopened reminder: ') + rm.text);
             saveState();
             renderAll();
           }
         }
       });
 
+      /* Delegated Range Sliders */
       document.addEventListener('input', function (e) {
         var target = e.target;
         var action = target.getAttribute('data-action');
@@ -2728,10 +2933,19 @@
           saveState();
           renderTermGoals();
           renderProgressAndSummary();
+        } else if (action === 'slide-horizon') {
+          var hid = target.getAttribute('data-id');
+          var h = state.horizons.find(function (x) { return x.id === hid; });
+          if (h) {
+            h.progress = Number(target.value);
+            saveState();
+            renderHorizons();
+            renderProgressAndSummary();
+          }
         }
       });
 
-      /* Support Enter key on inline text inputs */
+      /* Enter key support on inline inputs */
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
         var id = e.target.id;
@@ -2739,6 +2953,9 @@
         else if (id === 'prio-new-title') { e.preventDefault(); document.getElementById('btn-add-prio').click(); }
         else if (id === 'rem-new-title') { e.preventDefault(); document.getElementById('btn-add-rem').click(); }
         else if (id === 'chat-input') { e.preventDefault(); document.getElementById('btn-send-chat').click(); }
+        else if (id === 'term-input-short') { e.preventDefault(); document.querySelector('[data-action="add-term-item"][data-term="short"]').click(); }
+        else if (id === 'term-input-mid') { e.preventDefault(); document.querySelector('[data-action="add-term-item"][data-term="mid"]').click(); }
+        else if (id === 'term-input-long') { e.preventDefault(); document.querySelector('[data-action="add-term-item"][data-term="long"]').click(); }
       });
 
       updateClock();
